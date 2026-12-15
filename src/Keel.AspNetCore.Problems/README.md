@@ -40,4 +40,4 @@ app.UseExceptionHandler();
 - Default mapping: `BadHttpRequestException` → its own status code. Framework types such as `KeyNotFoundException` aren't mapped by default, because bugs throw them too.
 - Only map exceptions whose messages are safe for clients to see.
 
-Part of [Keel](https://github.com/ashokkari/keel). MIT license.
+Part of Keel. MIT license.

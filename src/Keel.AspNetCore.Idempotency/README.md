@@ -44,4 +44,4 @@ builder.Services.AddKeelIdempotency().AddKeelDistributedIdempotencyStore();
 
 `IDistributedCache` has no atomic "set if absent", so this store doesn't strictly guarantee that two requests arriving at the same instant on different servers run only once. For that, implement `IIdempotencyStore` (3 methods) with Redis `SET NX`.
 
-Part of [Keel](https://github.com/ashokkari/keel). MIT license.
+Part of Keel. MIT license.

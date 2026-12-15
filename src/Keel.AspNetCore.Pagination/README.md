@@ -28,4 +28,4 @@ Response:
 - `CursorPageQuery` binds `cursor` and `limit` (names configurable). `limit` is clamped to `MaxLimit`, and a missing or invalid limit uses `DefaultLimit`.
 - A malformed or mismatched cursor becomes a `400` ProblemDetails titled "Invalid cursor". This works with or without `Keel.AspNetCore.Problems`, in any registration order.
 
-Part of [Keel](https://github.com/ashokkari/keel). MIT license.
+Part of Keel. MIT license.

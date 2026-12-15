@@ -32,4 +32,4 @@ The result is `CursorPage<T>(Items, NextCursor, HasMore)`. Pass `NextCursor` bac
 - A malformed cursor, or one made for a different query, throws `InvalidCursorException`. It comes from the client, so report it as a 400.
 - Add a database index on `(sortColumn, tieBreaker)`.
 
-Part of [Keel](https://github.com/ashokkari/keel). MIT license.
+Part of Keel. MIT license.

@@ -1,6 +1,6 @@
 # Keel.AspNetCore
 
-All of [Keel](https://github.com/ashokkari/keel) for ASP.NET Core Minimal APIs in one package:
+All of Keel for ASP.NET Core Minimal APIs in one package:
 
 - **Idempotency keys** ([Keel.AspNetCore.Idempotency](https://www.nuget.org/packages/Keel.AspNetCore.Idempotency)): retried POSTs run once and get the stored response.
 - **Exception → ProblemDetails** ([Keel.AspNetCore.Problems](https://www.nuget.org/packages/Keel.AspNetCore.Problems)): one line per exception type, with `traceId` included and nothing leaked.
