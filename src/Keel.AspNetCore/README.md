@@ -1,22 +1,30 @@
 # Keel.AspNetCore
 
-All of Keel for ASP.NET Core Minimal APIs in one package:
+All of Keel for ASP.NET Core Minimal APIs in one package. Installing it installs:
 
-- **Idempotency keys** ([Keel.AspNetCore.Idempotency](https://www.nuget.org/packages/Keel.AspNetCore.Idempotency)): retried POSTs run once and get the stored response.
-- **Exception → ProblemDetails** ([Keel.AspNetCore.Problems](https://www.nuget.org/packages/Keel.AspNetCore.Problems)): one line per exception type, with `traceId` included and nothing leaked.
-- **Cursor pagination** ([Keel.AspNetCore.Pagination](https://www.nuget.org/packages/Keel.AspNetCore.Pagination)): fast, stable keyset paging for `IQueryable` and EF Core.
+| Package | What it does |
+|---|---|
+| [Keel.AspNetCore.Idempotency](https://www.nuget.org/packages/Keel.AspNetCore.Idempotency) | A retried `POST` with the same `Idempotency-Key` runs once and gets the stored response. |
+| [Keel.AspNetCore.Problems](https://www.nuget.org/packages/Keel.AspNetCore.Problems) | Maps exceptions to ProblemDetails, one line per type, with `traceId` and nothing internal leaked. |
+| [Keel.AspNetCore.Pagination](https://www.nuget.org/packages/Keel.AspNetCore.Pagination) | Fast, stable cursor paging for `IQueryable` and EF Core, bound from `?cursor=&limit=`. |
+| [Keel.Pagination](https://www.nuget.org/packages/Keel.Pagination) | The paging core used by the package above. |
+
+Targets .NET 8, 9, 10 and 11. If you only need one feature, install that package instead.
 
 ```bash
 dotnet add package Keel.AspNetCore
 ```
 
+## Usage, with defaults
+
 ```csharp
 using Keel.AspNetCore.Pagination;
 using Keel.Pagination;
 
-builder.Services.AddKeel();
+builder.Services.AddKeel();   // ProblemDetails mapping, idempotency (in-memory store), pagination
 
-app.UseKeel();   // UseExceptionHandler() + UseKeelIdempotency()
+var app = builder.Build();
+app.UseKeel();                // UseExceptionHandler() + UseKeelIdempotency()
 
 app.MapGet("/orders", (CursorPageQuery page, AppDb db, CancellationToken ct) =>
     db.Orders.ToCursorPageAsync(o => o.CreatedAt, o => o.Id, page, SortDirection.Descending, ct));
@@ -24,6 +32,23 @@ app.MapGet("/orders", (CursorPageQuery page, AppDb db, CancellationToken ct) =>
 app.MapPost("/orders", CreateOrder).WithIdempotency(required: true);
 ```
 
-To configure a feature, call its `AddKeel*` method with options. If you only need one feature, install that package instead.
+## Usage, with options or authentication
+
+`UseKeel()` adds idempotency right after the exception handler, which is before authentication. If your app signs users in, use the separate calls so idempotency keys are scoped per user:
+
+```csharp
+builder.Services
+    .AddKeelProblemDetails(o => o.Map<OrderNotFoundException>(404))
+    .AddKeelIdempotency(o => o.Expiration = TimeSpan.FromHours(6))
+    .AddKeelPagination(o => o.MaxLimit = 50);
+
+var app = builder.Build();
+app.UseExceptionHandler();
+app.UseAuthentication();
+app.UseAuthorization();
+app.UseKeelIdempotency();
+```
+
+The individual packages' READMEs explain every option.
 
 MIT license.

@@ -58,7 +58,10 @@ public sealed class ProblemDetailsTests
             .Map<DomainException>(StatusCodes.Status422UnprocessableEntity)
             .Map<OrderNotFoundException>(StatusCodes.Status404NotFound));
 
-        Assert.Equal(HttpStatusCode.UnprocessableEntity, (await GetAsync(app, "/domain")).Response.StatusCode);
+        var (domainResponse, domainBody) = await GetAsync(app, "/domain");
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, domainResponse.StatusCode);
+        Assert.Equal("Unprocessable Entity", domainBody.GetProperty("title").GetString());
+        Assert.Equal("rule broken", domainBody.GetProperty("detail").GetString());
         Assert.Equal(HttpStatusCode.NotFound, (await GetAsync(app, "/missing")).Response.StatusCode);
     }
 

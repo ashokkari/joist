@@ -1,47 +1,74 @@
 # Keel.AspNetCore.Idempotency
 
-Idempotency keys for ASP.NET Core. A client that retries a `POST` after a timeout gets the stored response instead of creating a second order or charge.
+Idempotency keys for ASP.NET Core. A client that retries a `POST` after a timeout gets the stored response, instead of creating a second order or charge.
+
+Targets .NET 8, 9, 10 and 11.
 
 ```bash
 dotnet add package Keel.AspNetCore.Idempotency
 ```
 
+## Usage
+
 ```csharp
 builder.Services.AddKeelIdempotency(o =>
 {
-    o.Expiration = TimeSpan.FromHours(24);   // how long responses are replayed
-    o.LockTimeout = TimeSpan.FromMinutes(1); // how long a running request holds its key
+    o.Expiration = TimeSpan.FromHours(24);   // how long responses are replayed (default 24 h)
+    o.LockTimeout = TimeSpan.FromMinutes(1); // how long a running request holds its key (default 1 min)
 });
 
+var app = builder.Build();
 app.UseExceptionHandler();
 app.UseAuthentication();
 app.UseAuthorization();
-app.UseKeelIdempotency();                    // after auth, so keys are scoped per user
+app.UseKeelIdempotency();   // after auth, so keys are scoped per user
 
 app.MapPost("/payments", Pay).WithIdempotency(required: true);
-// Controllers: [Idempotent(Required = true)]
+app.MapPost("/carts", CreateCart).WithIdempotency(expiration: TimeSpan.FromMinutes(10));
+
+// Controllers: [Idempotent(Required = true, ExpirationSeconds = 600)]
 ```
+
+Clients send a unique key per operation, and the same key when they retry it:
+
+```http
+POST /payments
+Idempotency-Key: 3f2c9a7e-5b1d-4c8e-9f60-2a7d1e4b8c05
+Content-Type: application/json
+
+{ "amount": 42.50 }
+```
+
+## What happens
 
 | Situation | Response |
 |---|---|
 | First request with a key | Runs normally; the response is stored |
 | Retry with the same key and body | Stored response replayed, with header `Idempotent-Replayed: true` |
 | Same key, different body | `422` ProblemDetails |
-| Same key while the first is still running | `409` with `Retry-After` |
+| Same key while the first is still running | `409` ProblemDetails with `Retry-After: 1` |
 | No key on a `required: true` endpoint | `400` ProblemDetails |
-| Handler fails with 5xx or throws | Not stored; the key is freed so the client can retry |
+| Key longer than 255 characters, or sent twice | `400` ProblemDetails |
+| Handler returns 5xx or throws | Not stored; the key is freed so the client can retry |
+| Endpoint without `.WithIdempotency()` | Header ignored |
 
-The request fingerprint covers method, path, query string and body. Keys are scoped per authenticated user (configure with `ScopeResolver`).
+- Only endpoints marked with `.WithIdempotency()` or `[Idempotent]` are affected. Without `required: true`, requests with no key run normally.
+- The fingerprint that detects a reused key covers the method, path, query string and body.
+- A key belongs to one user and one endpoint. The same key on another endpoint, or from another user, is a separate request. Users are identified by their `NameIdentifier` claim (change this with `ScopeResolver`).
+- Responses below 500 are stored, including 4xx. Change this with `ShouldStoreStatusCode`.
+- A replay restores the status code, body, `Content-Type`, and the `Location`, `ETag`, `Content-Location` and `Last-Modified` headers. Add more with `ReplayedHeaders`.
+- Responses larger than `MaxResponseBodySize` (1 MiB) are returned normally but not stored.
+- Rename the header with `HeaderName` and change the key limit with `MaxKeyLength`.
 
 ## Running more than one instance
 
-The default store is in-memory. Register any `IDistributedCache` (Redis, SQL Server) and call:
+The default store is in memory, so each server has its own keys. To share keys, register any `IDistributedCache` (Redis, SQL Server) and switch the store:
 
 ```csharp
 builder.Services.AddStackExchangeRedisCache(o => o.Configuration = "...");
 builder.Services.AddKeelIdempotency().AddKeelDistributedIdempotencyStore();
 ```
 
-`IDistributedCache` has no atomic "set if absent", so this store doesn't strictly guarantee that two requests arriving at the same instant on different servers run only once. For that, implement `IIdempotencyStore` (3 methods) with Redis `SET NX`.
+`IDistributedCache` has no atomic "set if absent", so this store doesn't strictly guarantee that two requests arriving at the same instant on different servers run only once. For that guarantee, implement `IIdempotencyStore` (3 methods) with Redis `SET NX` and register it with `services.AddSingleton<IIdempotencyStore, MyStore>()` before calling `AddKeelIdempotency()`.
 
 Part of Keel. MIT license.

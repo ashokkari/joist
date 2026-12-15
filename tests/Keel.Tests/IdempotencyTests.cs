@@ -46,6 +46,12 @@ public sealed class IdempotencyTests
                 }).WithIdempotency();
 
                 app.MapPost("/plain", () => Interlocked.Increment(ref counter.Value));
+
+                app.MapPost("/rejects", () =>
+                {
+                    var n = Interlocked.Increment(ref counter.Value);
+                    return TypedResults.Conflict(new { attempt = n });
+                }).WithIdempotency();
             });
 
     private static HttpRequestMessage Post(string path, string? key, object? body = null)
@@ -60,6 +66,35 @@ public sealed class IdempotencyTests
         }
 
         return request;
+    }
+
+    [Fact]
+    public async Task Client_errors_are_stored_and_replayed()
+    {
+        var counter = new Counter();
+        await using var app = await StartAsync(counter);
+
+        var first = await app.Client.SendAsync(Post("/rejects", "key-1"));
+        var second = await app.Client.SendAsync(Post("/rejects", "key-1"));
+
+        Assert.Equal(HttpStatusCode.Conflict, first.StatusCode);
+        Assert.Equal(HttpStatusCode.Conflict, second.StatusCode);
+        Assert.Equal("true", second.Headers.GetValues("Idempotent-Replayed").Single());
+        Assert.Equal(1, counter.Value);
+    }
+
+    [Fact]
+    public async Task Key_header_sent_twice_is_rejected_with_400()
+    {
+        var counter = new Counter();
+        await using var app = await StartAsync(counter);
+
+        var request = Post("/items", "key-1");
+        request.Headers.Add("Idempotency-Key", "key-2");
+        var response = await app.Client.SendAsync(request);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal(0, counter.Value);
     }
 
     [Fact]

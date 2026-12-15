@@ -1,17 +1,23 @@
 # Keel.AspNetCore.Problems
 
-Map exceptions to RFC 9457 ProblemDetails responses in ASP.NET Core, one line per exception type.
+Map exceptions to RFC 9457 ProblemDetails responses in ASP.NET Core, with one line per exception type.
+
+Targets .NET 8, 9, 10 and 11.
 
 ```bash
 dotnet add package Keel.AspNetCore.Problems
 ```
 
+## Usage
+
 ```csharp
+using Microsoft.AspNetCore.Mvc;
+
 builder.Services.AddKeelProblemDetails(o =>
 {
-    o.Map<OrderNotFoundException>(404, "Order not found");     // detail = exception message
-    o.Map<DomainException>(422);                               // covers subclasses too
-    o.Map<RateLimitedException>((ex, ctx) => new ProblemDetails
+    o.Map<OrderNotFoundException>(404, "Order not found");   // detail = exception message
+    o.Map<DomainException>(422);                             // also covers its subclasses
+    o.Map<RateLimitedException>((ex, httpContext) => new ProblemDetails
     {
         Status = 429,
         Title = "Slow down",
@@ -20,8 +26,11 @@ builder.Services.AddKeelProblemDetails(o =>
     o.IncludeExceptionDetails = builder.Environment.IsDevelopment();
 });
 
-app.UseExceptionHandler();
+var app = builder.Build();
+app.UseExceptionHandler();   // required: this is what calls the mappings
 ```
+
+Throwing `new OrderNotFoundException(42)` from an endpoint returns:
 
 ```json
 {
@@ -34,10 +43,14 @@ app.UseExceptionHandler();
 }
 ```
 
-- The most specific mapping wins: a `DomainException` mapping covers its subclasses unless they have their own.
-- Unmapped exceptions get ASP.NET Core's generic `500` problem with no message or stack trace (unless `IncludeExceptionDetails`). They also pass through any other `IExceptionHandler` you register, in any order.
-- Every problem gets `instance` and `traceId` (including on .NET 8, where ASP.NET Core leaves `traceId` out).
-- Default mapping: `BadHttpRequestException` → its own status code. Framework types such as `KeyNotFoundException` aren't mapped by default, because bugs throw them too.
-- Only map exceptions whose messages are safe for clients to see.
+## How it behaves
+
+- `Map<T>(status, title)` sets `detail` to the exception's message, so only map exceptions whose messages are safe for clients to see. If you leave out `title`, the standard reason phrase is used ("Unprocessable Entity").
+- A mapping covers the exception type and its subclasses. The most specific mapping wins.
+- Unmapped exceptions are passed on to any other `IExceptionHandler`, then to ASP.NET Core's generic `500` problem, which contains no message or stack trace. Keel works alongside other handlers in any registration order.
+- Every ProblemDetails response gets `instance` ("METHOD /path") and `traceId`. ASP.NET Core leaves `traceId` out on .NET 8; Keel adds it.
+- With `IncludeExceptionDetails`, problems also get `exceptionType`, `exceptionMessage` and `stackTrace`. Use it only in Development.
+- If the client disconnects and the request is cancelled, the response is a bodiless `499` instead of an error.
+- Default mapping: `BadHttpRequestException` becomes its own status code. Framework types such as `KeyNotFoundException` aren't mapped by default, because bugs throw them too. `Clear()` removes all mappings, including the default.
 
 Part of Keel. MIT license.
