@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Idempotency keys for ASP.NET Core: a retried POST runs once and the stored response is replayed. In-memory and IDistributedCache (Redis, SQL Server) stores.</Description>
+    <PackageTags>aspnetcore;minimal-api;idempotency;idempotency-key;retry;middleware</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+</Project>

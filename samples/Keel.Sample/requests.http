@@ -1,0 +1,24 @@
+@host = http://localhost:5000
+
+### First page (newest first)
+GET {{host}}/orders?limit=5
+
+### Missing order → 404 ProblemDetails
+GET {{host}}/orders/9999
+
+### Bad cursor → 400 ProblemDetails
+GET {{host}}/orders?cursor=not-a-cursor
+
+### Create an order (send twice: the second response is replayed)
+POST {{host}}/orders
+Content-Type: application/json
+Idempotency-Key: 6c1f2a7e-order-1
+
+{ "customer": "acme", "total": 42.5 }
+
+### Same key, different body → 422
+POST {{host}}/orders
+Content-Type: application/json
+Idempotency-Key: 6c1f2a7e-order-1
+
+{ "customer": "acme", "total": 99 }

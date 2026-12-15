@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Keel.Pagination/Keel.Pagination.csproj" />
+    <Project Path="src/Keel.AspNetCore.Pagination/Keel.AspNetCore.Pagination.csproj" />
+    <Project Path="src/Keel.AspNetCore.Idempotency/Keel.AspNetCore.Idempotency.csproj" />
+    <Project Path="src/Keel.AspNetCore.Problems/Keel.AspNetCore.Problems.csproj" />
+    <Project Path="src/Keel.AspNetCore/Keel.AspNetCore.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Keel.Tests/Keel.Tests.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/Keel.Sample/Keel.Sample.csproj" />
+  </Folder>
+</Solution>

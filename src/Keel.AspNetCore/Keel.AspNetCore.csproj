@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>All of Keel for ASP.NET Core Minimal APIs in one package: idempotency keys, exception-to-ProblemDetails mapping and cursor pagination, set up with AddKeel() and UseKeel().</Description>
+    <PackageTags>aspnetcore;minimal-api;idempotency;problem-details;pagination;cursor;keyset</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="..\Keel.AspNetCore.Idempotency\Keel.AspNetCore.Idempotency.csproj" />
+    <ProjectReference Include="..\Keel.AspNetCore.Pagination\Keel.AspNetCore.Pagination.csproj" />
+    <ProjectReference Include="..\Keel.AspNetCore.Problems\Keel.AspNetCore.Problems.csproj" />
+  </ItemGroup>
+</Project>

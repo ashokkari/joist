@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>ASP.NET Core integration for Keel.Pagination: binds ?cursor=&amp;limit= in Minimal APIs, enforces page-size limits and turns invalid cursors into 400 ProblemDetails.</Description>
+    <PackageTags>aspnetcore;minimal-api;pagination;cursor;keyset</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="..\Keel.Pagination\Keel.Pagination.csproj" />
+  </ItemGroup>
+</Project>

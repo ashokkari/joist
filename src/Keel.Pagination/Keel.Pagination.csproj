@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Keyset (cursor) pagination for any IQueryable, including EF Core: fast on deep pages and stable while data changes. No ASP.NET Core dependency.</Description>
+    <PackageTags>pagination;cursor;keyset;seek;efcore;linq;iqueryable</PackageTags>
+  </PropertyGroup>
+</Project>

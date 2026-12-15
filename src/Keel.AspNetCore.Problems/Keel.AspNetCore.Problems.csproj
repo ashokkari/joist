@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Map exceptions to RFC 9457 ProblemDetails in ASP.NET Core with one line per type, with traceId and instance included and no internal details leaked.</Description>
+    <PackageTags>aspnetcore;minimal-api;problem-details;rfc9457;rfc7807;exception-handling;errors</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+</Project>
