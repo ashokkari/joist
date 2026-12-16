@@ -24,7 +24,7 @@ A pull request should:
 - pass `dotnet test` on all four frameworks, with no new build warnings;
 - add tests for new behavior and for fixed bugs;
 - update the package's README when behavior or options change, with code samples that compile;
-- add a line to the "unreleased" section of [CHANGELOG.md](CHANGELOG.md);
+- add a line under an "Unreleased" heading at the top of [CHANGELOG.md](CHANGELOG.md), creating it if needed;
 - keep public APIs documented with XML comments.
 
 ## License

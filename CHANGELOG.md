@@ -2,7 +2,7 @@
 
 All Joist packages share one version number and are released together. This project follows [Semantic Versioning](https://semver.org/): from 1.0, public APIs only change incompatibly in a new major version.
 
-## 1.0.0 (unreleased)
+## 1.0.0 (2026-12-16)
 
 The first stable release, and the first under the name Joist. Versions up to 0.2.1 were published as `Keel.*`. The name changed because other, unrelated packages already use the `Keel.` prefix on nuget.org, one of them with a very similar icon.
 

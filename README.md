@@ -4,7 +4,7 @@
 
 **Small packages for the parts of ASP.NET Core and .NET AI apps that every team ends up writing themselves.** Install only the ones you need.
 
-> Formerly published as `Keel.*` (up to 0.2.1). To upgrade, see [the 1.0.0 changelog](CHANGELOG.md#100-unreleased).
+> Formerly published as `Keel.*` (up to 0.2.1). To upgrade, see [the 1.0.0 changelog](CHANGELOG.md#100-2026-12-16).
 
 | Package | What it solves |
 |---|---|

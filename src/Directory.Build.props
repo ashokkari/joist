@@ -24,9 +24,9 @@
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <!-- Package validation: dotnet pack fails if this version removes or changes public API
          that the baseline (the last release on nuget.org) had. Breaking changes need a new
-         major version. 1.0.0 is the first release under the Joist names, so it has no baseline;
-         after each release, set PackageValidationBaselineVersion to that version. -->
+         major version. After each release, set PackageValidationBaselineVersion to that version. -->
     <EnablePackageValidation>true</EnablePackageValidation>
+    <PackageValidationBaselineVersion>1.0.0</PackageValidationBaselineVersion>
   </PropertyGroup>
 
   <ItemGroup>
