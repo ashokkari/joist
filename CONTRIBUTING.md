@@ -1,4 +1,4 @@
-# Contributing to Keel
+# Contributing to Joist
 
 Thanks for helping. Bug reports, questions and pull requests are all welcome.
 
@@ -8,7 +8,7 @@ Open an issue with the package and version, the .NET version, what you expected,
 
 ## Proposing a feature
 
-Open an issue before writing a large change, so we can agree on the design first. Keel packages stay small and focused: a feature fits when most users of the package would want it and it doesn't add a dependency.
+Open an issue before writing a large change, so we can agree on the design first. Joist packages stay small and focused: a feature fits when most users of the package would want it and it doesn't add a dependency.
 
 ## Pull requests
 

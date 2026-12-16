@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Joist.Pagination/Joist.Pagination.csproj" />
+    <Project Path="src/Joist.AspNetCore.Pagination/Joist.AspNetCore.Pagination.csproj" />
+    <Project Path="src/Joist.AspNetCore.Idempotency/Joist.AspNetCore.Idempotency.csproj" />
+    <Project Path="src/Joist.AspNetCore.Problems/Joist.AspNetCore.Problems.csproj" />
+    <Project Path="src/Joist.AspNetCore/Joist.AspNetCore.csproj" />
+    <Project Path="src/Joist.AI.Budgets/Joist.AI.Budgets.csproj" />
+    <Project Path="src/Joist.AspNetCore.ApiContracts/Joist.AspNetCore.ApiContracts.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Joist.Tests/Joist.Tests.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/Joist.Sample/Joist.Sample.csproj" />
+  </Folder>
+</Solution>

@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Security fixes are released for the latest version of every Keel package. All packages share one version number, so updating to the latest release of each package you use is enough.
+Security fixes are released for the latest version of every Joist package. All packages share one version number, so updating to the latest release of each package you use is enough.
 
 ## Reporting a vulnerability
 
@@ -12,4 +12,4 @@ Include the affected package and version, what an attacker could do, and steps o
 
 ## Dependencies
 
-Keel packages depend only on .NET, ASP.NET Core and Microsoft.Extensions.AI. When one of those has a vulnerability, Keel raises its minimum version in the next release, as 0.2.0 did for System.Text.Json.
+Joist packages depend only on .NET, ASP.NET Core and Microsoft.Extensions.AI. When one of those has a vulnerability, Joist raises its minimum version in the next release, as 0.2.0 did for System.Text.Json.

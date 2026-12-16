@@ -1,32 +1,37 @@
 <Project>
   <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
 
-  <!-- Shared by every Keel package. All packages are versioned and released together. -->
+  <!-- Shared by every Joist package. All packages are versioned and released together. -->
   <PropertyGroup>
     <TargetFrameworks>net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
-    <Version>0.2.1</Version>
-    <Authors>Keel contributors</Authors>
-    <Copyright>Copyright (c) 2026 Keel contributors</Copyright>
+    <Version>1.0.0</Version>
+    <Authors>Joist contributors</Authors>
+    <Copyright>Copyright (c) 2026 Joist contributors</Copyright>
     <PackageIcon>icon.png</PackageIcon>
     <!-- Shown on nuget.org. Keep it in step with CHANGELOG.md. -->
-    <PackageReleaseNotes>0.2.1: no code changes. Adds a package icon, release notes, and links to the now-public source repository with Source Link. Full history: https://github.com/ashokkari/keel/blob/main/CHANGELOG.md</PackageReleaseNotes>
+    <PackageReleaseNotes>1.0.0: the first stable release, and the first under the name Joist (previously published as Keel.*). Upgrading from Keel 0.2.x: replace Keel with Joist in package names, namespaces and method names; see the changelog for stored keys and metric names that changed. From now on, public APIs only change incompatibly in a new major version. Full history: https://github.com/ashokkari/joist/blob/main/CHANGELOG.md</PackageReleaseNotes>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
-    <PackageProjectUrl>https://github.com/ashokkari/keel</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/ashokkari/keel</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/ashokkari/joist</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/ashokkari/joist</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <!-- Source Link (built into the .NET SDK): the package records the commit it was built
-         from, and debuggers download Keel's sources from GitHub. -->
+         from, and debuggers download Joist's sources from GitHub. -->
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <!-- Package validation: dotnet pack fails if this version removes or changes public API
+         that the baseline (the last release on nuget.org) had. Breaking changes need a new
+         major version. 1.0.0 is the first release under the Joist names, so it has no baseline;
+         after each release, set PackageValidationBaselineVersion to that version. -->
+    <EnablePackageValidation>true</EnablePackageValidation>
   </PropertyGroup>
 
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />
     <None Include="$(MSBuildThisFileDirectory)../icon.png" Pack="true" PackagePath="\" Visible="false" />
-    <InternalsVisibleTo Include="Keel.Tests" />
+    <InternalsVisibleTo Include="Joist.Tests" />
   </ItemGroup>
 </Project>

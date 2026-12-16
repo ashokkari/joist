@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>All of Joist for ASP.NET Core Minimal APIs in one package: idempotency keys, exception-to-ProblemDetails mapping and cursor pagination, set up with AddJoist() and UseJoist().</Description>
+    <PackageTags>aspnetcore;minimal-api;idempotency;problem-details;pagination;cursor;keyset</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="..\Joist.AspNetCore.Idempotency\Joist.AspNetCore.Idempotency.csproj" />
+    <ProjectReference Include="..\Joist.AspNetCore.Pagination\Joist.AspNetCore.Pagination.csproj" />
+    <ProjectReference Include="..\Joist.AspNetCore.Problems\Joist.AspNetCore.Problems.csproj" />
+  </ItemGroup>
+</Project>

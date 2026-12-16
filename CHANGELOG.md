@@ -1,6 +1,23 @@
 # Changelog
 
-All Keel packages share one version number and are released together. This project follows [Semantic Versioning](https://semver.org/). Until 1.0, minor versions may change public APIs; such changes are listed here.
+All Joist packages share one version number and are released together. This project follows [Semantic Versioning](https://semver.org/): from 1.0, public APIs only change incompatibly in a new major version.
+
+## 1.0.0 (unreleased)
+
+The first stable release, and the first under the name Joist. Versions up to 0.2.1 were published as `Keel.*`. The name changed because other, unrelated packages already use the `Keel.` prefix on nuget.org, one of them with a very similar icon.
+
+To upgrade from `Keel.*` 0.2.x:
+
+- Replace each package reference: `Keel.Pagination` becomes `Joist.Pagination`, `Keel.AspNetCore.Idempotency` becomes `Joist.AspNetCore.Idempotency`, and so on.
+- Replace `Keel` with `Joist` in namespaces and method names: `using Keel.Pagination;` becomes `using Joist.Pagination;`, `AddKeelIdempotency()` becomes `AddJoistIdempotency()`, `UseKeel()` becomes `UseJoist()`.
+- `Joist.AI.Budgets`: the meter is now `Joist.AI.Budgets` and its instruments are `joist.ai.tokens`, `joist.ai.cost` and `joist.ai.calls.refused`, so update dashboards and alerts. Budget keys in a custom `IAIUsageStore` now start with `joist-ai:`, so spending recorded under `keel-ai:` keys isn't counted after the upgrade.
+- `Joist.AspNetCore.Idempotency`: stored keys now start with `joist:idempotency:`, so requests made before the upgrade aren't replayed after it. Deploy outside busy periods, or let in-flight keys expire first.
+- `Joist.AspNetCore.ApiContracts`: the environment variable that accepts changes is now `JOIST_API_CONTRACT_ACCEPT`. Existing `api-contract.json` baselines work unchanged.
+
+Other changes:
+
+- New package icon.
+- Public APIs are now stable: minor and patch releases won't remove or change them. From 1.1 on, each release is checked automatically against the previous one on nuget.org, and the build fails on an incompatible change.
 
 ## 0.2.1 (2026-12-16)
 

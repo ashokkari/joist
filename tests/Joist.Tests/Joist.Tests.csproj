@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.AspNetCore.TestHost" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <ProjectReference Include="..\..\src\Joist.Pagination\Joist.Pagination.csproj" />
+    <ProjectReference Include="..\..\src\Joist.AspNetCore\Joist.AspNetCore.csproj" />
+    <ProjectReference Include="..\..\src\Joist.AI.Budgets\Joist.AI.Budgets.csproj" />
+    <ProjectReference Include="..\..\src\Joist.AspNetCore.ApiContracts\Joist.AspNetCore.ApiContracts.csproj" />
+  </ItemGroup>
+
+</Project>
