@@ -7,6 +7,8 @@
     <Project Path="src/Joist.AspNetCore/Joist.AspNetCore.csproj" />
     <Project Path="src/Joist.AI.Budgets/Joist.AI.Budgets.csproj" />
     <Project Path="src/Joist.AspNetCore.ApiContracts/Joist.AspNetCore.ApiContracts.csproj" />
+    <Project Path="src/Joist.AspNetCore.Idempotency.Redis/Joist.AspNetCore.Idempotency.Redis.csproj" />
+    <Project Path="src/Joist.AI.Budgets.Redis/Joist.AI.Budgets.Redis.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Joist.Tests/Joist.Tests.csproj" />

@@ -7,8 +7,8 @@ namespace Joist.AspNetCore.Idempotency;
 /// <summary>
 /// Store backed by any <see cref="IDistributedCache"/> (Redis, SQL Server, ...), so all instances
 /// share keys. <see cref="IDistributedCache"/> has no atomic "set if absent", so two requests that
-/// arrive at the same instant on different servers can both run. Implement
-/// <see cref="IIdempotencyStore"/> with Redis <c>SET NX</c> if you need a strict guarantee.
+/// arrive at the same instant on different servers can both run. For a strict guarantee on Redis, use
+/// the Joist.AspNetCore.Idempotency.Redis package.
 /// </summary>
 public sealed class DistributedCacheIdempotencyStore(IDistributedCache cache) : IIdempotencyStore
 {

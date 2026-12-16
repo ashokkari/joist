@@ -16,12 +16,20 @@
     <PackageReference Include="xunit.runner.visualstudio" />
   </ItemGroup>
 
+  <!-- dotnet test -p:JoistTestRedisClientVersion=3.x.y runs the Redis stores, which are compiled
+       against the oldest supported client, with a newer one, as an app that uses it would. -->
+  <ItemGroup Condition="'$(JoistTestRedisClientVersion)' != ''">
+    <PackageReference Include="StackExchange.Redis" VersionOverride="$(JoistTestRedisClientVersion)" />
+  </ItemGroup>
+
   <ItemGroup>
     <Using Include="Xunit" />
     <ProjectReference Include="..\..\src\Joist.Pagination\Joist.Pagination.csproj" />
     <ProjectReference Include="..\..\src\Joist.AspNetCore\Joist.AspNetCore.csproj" />
     <ProjectReference Include="..\..\src\Joist.AI.Budgets\Joist.AI.Budgets.csproj" />
     <ProjectReference Include="..\..\src\Joist.AspNetCore.ApiContracts\Joist.AspNetCore.ApiContracts.csproj" />
+    <ProjectReference Include="..\..\src\Joist.AspNetCore.Idempotency.Redis\Joist.AspNetCore.Idempotency.Redis.csproj" />
+    <ProjectReference Include="..\..\src\Joist.AI.Budgets.Redis\Joist.AI.Budgets.Redis.csproj" />
   </ItemGroup>
 
 </Project>

@@ -12,6 +12,19 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # The Redis store tests run against a real Redis, and fail (rather than skip) if it is missing.
+    services:
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      JOIST_TEST_REDIS: localhost:6379
+      JOIST_TEST_REDIS_REQUIRED: '1'
     steps:
       - uses: actions/checkout@v7
 
@@ -44,6 +57,11 @@ jobs:
           for project in src/*/*.csproj; do
             dotnet pack "$project" -c Release --no-build -o artifacts -p:Version=${{ steps.version.outputs.value }}
           done
+
+      # The Redis stores are compiled against StackExchange.Redis 2.x; check they also run with 3.x.
+      # Debug, after packing, so this build can't change the Release assemblies that were packed.
+      - name: Test Redis stores with StackExchange.Redis 3.x
+        run: dotnet test tests/Joist.Tests -c Debug -f net10.0 -p:JoistTestRedisClientVersion=3.5.15 --filter "FullyQualifiedName~Joist.Tests.Redis"
 
       - uses: actions/upload-artifact@v7
         with:

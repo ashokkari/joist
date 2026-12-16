@@ -107,10 +107,13 @@ Costs come from your price table and the provider's token counts, including cach
 
 ## Running more than one instance
 
-Budget counters are kept in memory, per process, and reset when the app restarts. Periods are UTC days and calendar months. To share budgets between instances, implement `IAIUsageStore` (5 methods) on Redis or a database, with an atomic reserve step, and register it before `AddJoistAIBudgets`:
+Budget counters are kept in memory, per process, and reset when the app restarts. Periods are UTC days and calendar months. To share budgets between instances, keep them in Redis with [`Joist.AI.Budgets.Redis`](https://www.nuget.org/packages/Joist.AI.Budgets.Redis), which reserves spending atomically on the Redis server:
 
 ```csharp
-builder.Services.AddSingleton<IAIUsageStore, RedisAIUsageStore>();
+builder.Services.AddJoistAIBudgets(o => { /* ... */ });
+builder.Services.AddJoistRedisAIUsageStore("localhost:6379");
 ```
+
+For another database, implement `IAIUsageStore` (5 methods) with an atomic reserve step, and register it with `services.AddSingleton<IAIUsageStore, MyStore>()` before `AddJoistAIBudgets`.
 
 Part of [Joist](https://github.com/ashokkari/joist). MIT license. Questions and bug reports: [GitHub issues](https://github.com/ashokkari/joist/issues).

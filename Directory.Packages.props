@@ -27,6 +27,9 @@
     <!-- Microsoft.Extensions.AI 10.x depends on System.Text.Json versions with known vulnerabilities
          (CVE-2026-128145, CVE-2026-136570); 10.0.16 is the first patched release. -->
     <PackageVersion Include="System.Text.Json" Version="10.0.16" />
+    <!-- The Redis stores only call APIs that 2.x and 3.x share. CI also runs their tests with the
+         latest 3.x client (see JoistTestRedisClientVersion in the test project). -->
+    <PackageVersion Include="StackExchange.Redis" Version="2.13.26" />
   </ItemGroup>
 
   <ItemGroup>

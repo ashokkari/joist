@@ -48,8 +48,9 @@ public sealed class AIBudgetReservation
 
 /// <summary>
 /// Stores budget counters. The default, <see cref="InMemoryAIUsageStore"/>, is per process. To share
-/// budgets across several instances, implement this with an atomic store such as Redis (a Lua script)
-/// or a database transaction, and register it as a singleton before calling <c>AddJoistAIBudgets</c>.
+/// budgets across several instances, use the Joist.AI.Budgets.Redis package, or implement this with
+/// another atomic store (such as a database transaction) and register it as a singleton before calling
+/// <c>AddJoistAIBudgets</c>.
 /// </summary>
 public interface IAIUsageStore
 {

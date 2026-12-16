@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Redis store for Joist.AspNetCore.Idempotency. Claims each key atomically on the Redis server, so a request retried against several app instances at once runs exactly once.</Description>
+    <PackageTags>aspnetcore;minimal-api;idempotency;idempotency-key;redis;distributed;retry</PackageTags>
+    <!-- New package: nothing to validate against until it has been released once. After its
+         first release, remove this line so it uses the shared baseline. -->
+    <PackageValidationBaselineVersion></PackageValidationBaselineVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="StackExchange.Redis" />
+    <ProjectReference Include="..\Joist.AspNetCore.Idempotency\Joist.AspNetCore.Idempotency.csproj" />
+  </ItemGroup>
+
+</Project>

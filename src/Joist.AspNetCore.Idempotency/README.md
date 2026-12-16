@@ -62,13 +62,20 @@ Content-Type: application/json
 
 ## Running more than one instance
 
-The default store is in memory, so each server has its own keys. To share keys, register any `IDistributedCache` (Redis, SQL Server) and switch the store:
+The default store is in memory, so each server has its own keys. To share keys between servers, use Redis with [`Joist.AspNetCore.Idempotency.Redis`](https://www.nuget.org/packages/Joist.AspNetCore.Idempotency.Redis). It claims each key atomically, so a request retried on several servers at the same instant still runs once:
 
 ```csharp
-builder.Services.AddStackExchangeRedisCache(o => o.Configuration = "...");
+builder.Services.AddJoistIdempotency();
+builder.Services.AddJoistRedisIdempotencyStore("localhost:6379");
+```
+
+Without Redis, you can register any `IDistributedCache` (SQL Server, for example) and switch the store:
+
+```csharp
+builder.Services.AddDistributedSqlServerCache(o => { /* ... */ });
 builder.Services.AddJoistIdempotency().AddJoistDistributedIdempotencyStore();
 ```
 
-`IDistributedCache` has no atomic "set if absent", so this store doesn't strictly guarantee that two requests arriving at the same instant on different servers run only once. For that guarantee, implement `IIdempotencyStore` (3 methods) with Redis `SET NX` and register it with `services.AddSingleton<IIdempotencyStore, MyStore>()` before calling `AddJoistIdempotency()`.
+`IDistributedCache` has no atomic "set if absent", so this store doesn't strictly guarantee that two requests arriving at the same instant on different servers run only once. For another database, implement `IIdempotencyStore` (3 methods) with an atomic insert and register it with `services.AddSingleton<IIdempotencyStore, MyStore>()`.
 
 Part of [Joist](https://github.com/ashokkari/joist). MIT license. Questions and bug reports: [GitHub issues](https://github.com/ashokkari/joist/issues).

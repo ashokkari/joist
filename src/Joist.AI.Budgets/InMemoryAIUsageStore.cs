@@ -2,7 +2,7 @@ namespace Joist.AI.Budgets;
 
 /// <summary>
 /// Budget counters in process memory. Reservations are atomic within one process. Counters are lost on
-/// restart and aren't shared between instances: implement <see cref="IAIUsageStore"/> for that.
+/// restart and aren't shared between instances: use the Joist.AI.Budgets.Redis package for that.
 /// </summary>
 public sealed class InMemoryAIUsageStore : IAIUsageStore
 {

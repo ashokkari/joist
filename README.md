@@ -14,9 +14,11 @@
 | [`Joist.AspNetCore.Pagination`](src/Joist.AspNetCore.Pagination) [![NuGet](https://img.shields.io/nuget/v/Joist.AspNetCore.Pagination)](https://www.nuget.org/packages/Joist.AspNetCore.Pagination) | Binds `?cursor=&limit=` in Minimal APIs, caps page size, and turns bad cursors into 400s. Includes `Joist.Pagination`. |
 | [`Joist.AspNetCore`](src/Joist.AspNetCore) [![NuGet](https://img.shields.io/nuget/v/Joist.AspNetCore)](https://www.nuget.org/packages/Joist.AspNetCore) | The four packages above, set up with `AddJoist()` and `UseJoist()`. |
 | [`Joist.AI.Budgets`](src/Joist.AI.Budgets) [![NuGet](https://img.shields.io/nuget/v/Joist.AI.Budgets)](https://www.nuget.org/packages/Joist.AI.Budgets) | One tenant or a looping agent runs up your AI bill. Per-tenant and per-user budgets for any Microsoft.Extensions.AI chat client that hold under concurrent calls, cost per request and feature, cheaper-model fallback. |
+| [`Joist.AspNetCore.Idempotency.Redis`](src/Joist.AspNetCore.Idempotency.Redis) [![NuGet](https://img.shields.io/nuget/v/Joist.AspNetCore.Idempotency.Redis)](https://www.nuget.org/packages/Joist.AspNetCore.Idempotency.Redis) | Idempotency keys shared by every server. Each key is claimed atomically in Redis, so a request retried on several servers at once still runs once. |
+| [`Joist.AI.Budgets.Redis`](src/Joist.AI.Budgets.Redis) [![NuGet](https://img.shields.io/nuget/v/Joist.AI.Budgets.Redis)](https://www.nuget.org/packages/Joist.AI.Budgets.Redis) | AI budgets shared by every server. Spending is reserved atomically in Redis, so concurrent calls on several servers can't overspend a budget. |
 | [`Joist.AspNetCore.ApiContracts`](src/Joist.AspNetCore.ApiContracts) [![NuGet](https://img.shields.io/nuget/v/Joist.AspNetCore.ApiContracts)](https://www.nuget.org/packages/Joist.AspNetCore.ApiContracts) | A renamed property passes every test and breaks every client. One unit test compares your API with a committed baseline and explains what would break. |
 
-Every package targets .NET 8, 9, 10 and 11. They depend only on .NET and ASP.NET Core, except `Joist.AI.Budgets`, which builds on Microsoft.Extensions.AI. All packages share one version number and are released together; see the [changelog](CHANGELOG.md). They follow semantic versioning: public APIs only change incompatibly in a new major version, and every release is checked against the previous one to make sure.
+Every package targets .NET 8, 9, 10 and 11. They depend only on .NET and ASP.NET Core, except `Joist.AI.Budgets`, which builds on Microsoft.Extensions.AI, and the two Redis stores, which use StackExchange.Redis. All packages share one version number and are released together; see the [changelog](CHANGELOG.md). They follow semantic versioning: public APIs only change incompatibly in a new major version, and every release is checked against the previous one to make sure.
 
 ## Quick start (ASP.NET Core essentials)
 
@@ -56,6 +58,8 @@ src/
   Joist.AspNetCore/               all-in-one package for the four above
   Joist.AI.Budgets/               AI cost budgets for Microsoft.Extensions.AI
   Joist.AspNetCore.ApiContracts/  breaking-change detection for APIs
+  Joist.AspNetCore.Idempotency.Redis/  Redis store for idempotency keys
+  Joist.AI.Budgets.Redis/         Redis store for AI budgets
 tests/Joist.Tests/                tests for all packages, run on .NET 8, 9, 10 and 11
 samples/Joist.Sample/             runnable app + requests.http
 ```
@@ -65,6 +69,13 @@ samples/Joist.Sample/             runnable app + requests.http
 ```bash
 dotnet test
 dotnet pack -c Release -o artifacts
+```
+
+The Redis store tests need a Redis server, and are skipped without one. To run them, point `JOIST_TEST_REDIS` at a Redis you can write test keys to (they expire on their own):
+
+```bash
+docker run -d --rm --name joist-redis -p 6379:6379 redis:7-alpine
+JOIST_TEST_REDIS=localhost:6379 dotnet test
 ```
 
 ## Releasing

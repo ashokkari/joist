@@ -1,8 +1,8 @@
 namespace Joist.AspNetCore.Idempotency;
 
 /// <summary>
-/// Process-local store. Atomic within one process; use a shared store (for example
-/// <see cref="DistributedCacheIdempotencyStore"/> or your own Redis store) when running more than one instance.
+/// Process-local store. Atomic within one process; use a shared store (the Joist.AspNetCore.Idempotency.Redis
+/// package, or <see cref="DistributedCacheIdempotencyStore"/>) when running more than one instance.
 /// </summary>
 public sealed class InMemoryIdempotencyStore : IIdempotencyStore
 {

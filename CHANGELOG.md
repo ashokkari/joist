@@ -2,6 +2,15 @@
 
 All Joist packages share one version number and are released together. This project follows [Semantic Versioning](https://semver.org/): from 1.0, public APIs only change incompatibly in a new major version.
 
+## Unreleased
+
+New packages, for apps that run on more than one server:
+
+- `Joist.AspNetCore.Idempotency.Redis`: a Redis store for idempotency keys. Each key is claimed with one atomic Lua script, so a request retried on several servers at the same instant runs exactly once. Register it with `AddJoistRedisIdempotencyStore("localhost:6379")`.
+- `Joist.AI.Budgets.Redis`: a Redis store for AI budgets. Every budget a call falls under is checked and reserved in one atomic Lua script, so concurrent calls on several servers can't overspend. Counters expire when their day or month ends. Register it with `AddJoistRedisAIUsageStore("localhost:6379")`.
+
+Both work with StackExchange.Redis 2.13 and later, including 3.x, and are tested against a real Redis in CI.
+
 ## 1.0.0 (2026-12-16)
 
 The first stable release, and the first under the name Joist. Versions up to 0.2.1 were published as `Keel.*`. The name changed because other, unrelated packages already use the `Keel.` prefix on nuget.org, one of them with a very similar icon.
