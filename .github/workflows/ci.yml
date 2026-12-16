@@ -24,13 +24,17 @@ jobs:
             10.0.x
             11.0.x
 
+      # Tags publish the tagged version. Other builds use the version in
+      # src/Directory.Build.props with a -ci suffix, so package validation compares
+      # them with the baseline release instead of rejecting a 0.0.0 assembly version.
       - name: Version
         id: version
         run: |
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
             echo "value=${GITHUB_REF#refs/tags/v}" >> "$GITHUB_OUTPUT"
           else
-            echo "value=0.0.0-ci.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+            base=$(dotnet msbuild src/Joist.Pagination/Joist.Pagination.csproj -getProperty:Version)
+            echo "value=${base}-ci.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
           fi
 
       - run: dotnet build -c Release -p:Version=${{ steps.version.outputs.value }}

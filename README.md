@@ -69,7 +69,7 @@ dotnet pack -c Release -o artifacts
 
 ## Releasing
 
-Add the release to [CHANGELOG.md](CHANGELOG.md) and `PackageReleaseNotes` in `src/Directory.Build.props`, then push a tag such as `v1.1.0`. After it is published, set `PackageValidationBaselineVersion` in `src/Directory.Build.props` to that version, so the next release is checked against it. GitHub Actions builds, tests on every target framework, packs every package with that version and publishes them to nuget.org using trusted publishing, so no API key is stored in the repository.
+Add the release to [CHANGELOG.md](CHANGELOG.md) and `PackageReleaseNotes` in `src/Directory.Build.props`, then push a tag such as `v1.1.0`. After it is published, set both `Version` and `PackageValidationBaselineVersion` in `src/Directory.Build.props` to that version, so the next release is checked against it (CI builds between releases use `Version` with a `-ci` suffix, and fail if it is below the baseline). GitHub Actions builds, tests on every target framework, packs every package with that version and publishes them to nuget.org using trusted publishing, so no API key is stored in the repository.
 
 ## Contributing and security
 
