@@ -18,6 +18,8 @@ internal sealed class TestApp : IAsyncDisposable
 
     public HttpClient Client { get; }
 
+    public IServiceProvider Services => _app.Services;
+
     public static async Task<TestApp> StartAsync(Action<IServiceCollection> services, Action<WebApplication> configure)
     {
         var builder = WebApplication.CreateBuilder();

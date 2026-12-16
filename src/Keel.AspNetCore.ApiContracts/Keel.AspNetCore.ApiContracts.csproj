@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Catch breaking API changes in a unit test: reads the contract of an ASP.NET Core app (Minimal APIs and controllers), compares it with a committed baseline, and explains what would break clients.</Description>
+    <PackageTags>aspnetcore;minimal-api;api;contract;breaking-changes;compatibility;openapi;testing;versioning</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+</Project>
