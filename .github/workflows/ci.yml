@@ -15,7 +15,8 @@ jobs:
     # The Redis store tests run against a real Redis, and fail (rather than skip) if it is missing.
     services:
       redis:
-        image: redis:7-alpine
+        # The official Docker Hub image, from Amazon's public mirror: Docker Hub rate-limits shared CI runners.
+        image: public.ecr.aws/docker/library/redis:7-alpine
         ports: ['6379:6379']
         options: >-
           --health-cmd "redis-cli ping"
