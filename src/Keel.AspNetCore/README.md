@@ -51,4 +51,4 @@ app.UseKeelIdempotency();
 
 The individual packages' READMEs explain every option.
 
-MIT license.
+Part of [Keel](https://github.com/ashokkari/keel). MIT license. Questions and bug reports: [GitHub issues](https://github.com/ashokkari/keel/issues).

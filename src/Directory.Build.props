@@ -9,17 +9,19 @@
     <Copyright>Copyright (c) 2026 Keel contributors</Copyright>
     <PackageIcon>icon.png</PackageIcon>
     <!-- Shown on nuget.org. Keep it in step with CHANGELOG.md. -->
-    <PackageReleaseNotes>0.2.1: no code changes; adds a package icon and release notes. Full history in CHANGELOG.md in the source repository.</PackageReleaseNotes>
+    <PackageReleaseNotes>0.2.1: no code changes. Adds a package icon, release notes, and links to the now-public source repository with Source Link. Full history: https://github.com/ashokkari/keel/blob/main/CHANGELOG.md</PackageReleaseNotes>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
-    <!-- The repository is private: publish no link to it. Sources are embedded in the
-         symbols instead of Source Link URLs, so debugging into Keel works for everyone. -->
-    <PublishRepositoryUrl>false</PublishRepositoryUrl>
-    <EnableSourceLink>false</EnableSourceLink>
-    <EmbedAllSources>true</EmbedAllSources>
+    <PackageProjectUrl>https://github.com/ashokkari/keel</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/ashokkari/keel</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <!-- Source Link (built into the .NET SDK): the package records the commit it was built
+         from, and debuggers download Keel's sources from GitHub. -->
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
   </PropertyGroup>
 
   <ItemGroup>

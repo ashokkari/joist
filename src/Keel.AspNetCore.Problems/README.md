@@ -53,4 +53,4 @@ Throwing `new OrderNotFoundException(42)` from an endpoint returns:
 - If the client disconnects and the request is cancelled, the response is a bodiless `499` instead of an error.
 - Default mapping: `BadHttpRequestException` becomes its own status code. Framework types such as `KeyNotFoundException` aren't mapped by default, because bugs throw them too. `Clear()` removes all mappings, including the default.
 
-Part of Keel. MIT license.
+Part of [Keel](https://github.com/ashokkari/keel). MIT license. Questions and bug reports: [GitHub issues](https://github.com/ashokkari/keel/issues).

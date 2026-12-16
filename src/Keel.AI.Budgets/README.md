@@ -113,4 +113,4 @@ Budget counters are kept in memory, per process, and reset when the app restarts
 builder.Services.AddSingleton<IAIUsageStore, RedisAIUsageStore>();
 ```
 
-Part of Keel. MIT license.
+Part of [Keel](https://github.com/ashokkari/keel). MIT license. Questions and bug reports: [GitHub issues](https://github.com/ashokkari/keel/issues).

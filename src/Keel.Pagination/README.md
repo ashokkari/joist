@@ -45,4 +45,4 @@ The result is `CursorPage<T>(Items, NextCursor, HasMore)`. Pass `NextCursor` bac
 - A cursor is opaque base64url text. A cursor that can't be decoded for this query's keys throws `InvalidCursorException`: for example a corrupted cursor, one from a query with a different number of keys, or a non-numeric value for a numeric key. It comes from the client, so report it as a `400`.
 - Add a database index on `(key, tieBreaker)`, in the same order.
 
-Part of Keel. MIT license.
+Part of [Keel](https://github.com/ashokkari/keel). MIT license. Questions and bug reports: [GitHub issues](https://github.com/ashokkari/keel/issues).

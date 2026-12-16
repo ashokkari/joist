@@ -43,4 +43,4 @@ Response:
 - A cursor that can't be decoded becomes a `400` ProblemDetails titled "Invalid cursor". This needs `app.UseExceptionHandler()`, and works with or without [Keel.AspNetCore.Problems](https://www.nuget.org/packages/Keel.AspNetCore.Problems), in any registration order.
 - How paging, keys and tie-breakers work is described in the [Keel.Pagination](https://www.nuget.org/packages/Keel.Pagination) README.
 
-Part of Keel. MIT license.
+Part of [Keel](https://github.com/ashokkari/keel). MIT license. Questions and bug reports: [GitHub issues](https://github.com/ashokkari/keel/issues).

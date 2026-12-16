@@ -2,10 +2,12 @@
 
 All Keel packages share one version number and are released together. This project follows [Semantic Versioning](https://semver.org/). Until 1.0, minor versions may change public APIs; such changes are listed here.
 
-## 0.2.1 (unreleased)
+## 0.2.1 (2026-12-16)
 
 No code changes.
 
+- The source repository is public: https://github.com/ashokkari/keel.
+- Packages link to it and support Source Link, so debuggers can step into Keel's source.
 - Every package now has an icon and release notes on nuget.org.
 
 ## 0.2.0 (2026-12-16)

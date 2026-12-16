@@ -94,4 +94,4 @@ Names and types are read the way System.Text.Json writes them, using your app's 
 - If your contract differs between target frameworks, use one baseline per framework, such as `$"api-contract.net{Environment.Version.Major}.json"`.
 - To compare against a contract file in CI without the verifier, use `ApiCompatibilityReport.Compare(baseline, current)`. Its `ToMarkdown()` output suits a pull request comment or a GitHub Actions job summary.
 
-Part of Keel. MIT license.
+Part of [Keel](https://github.com/ashokkari/keel). MIT license. Questions and bug reports: [GitHub issues](https://github.com/ashokkari/keel/issues).
