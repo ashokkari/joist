@@ -1,0 +1,47 @@
+# Changelog
+
+All Keel packages share one version number and are released together. This project follows [Semantic Versioning](https://semver.org/). Until 1.0, minor versions may change public APIs; such changes are listed here.
+
+## 0.2.1 (unreleased)
+
+No code changes.
+
+- Every package now has an icon and release notes on nuget.org.
+
+## 0.2.0 (2026-12-16)
+
+New packages:
+
+- **Keel.AI.Budgets**: cost control for Microsoft.Extensions.AI chat clients.
+  - Budgets per tenant, per user and in total, per UTC day and month. The estimated cost of a call is reserved before it is sent, so concurrent calls can't overspend.
+  - Cost and tokens per request, tenant, user and feature, from your own price table, including cached input tokens.
+  - Cheaper-model fallback near a limit, one-time budget alerts, and limits on calls per request and repeated identical calls.
+  - On .NET 8 and 9 it requires System.Text.Json 10.0.16, because Microsoft.Extensions.AI 10.x depends on versions affected by CVE-2026-128145 and CVE-2026-136570.
+- **Keel.AspNetCore.ApiContracts**: breaking-change detection in a unit test.
+  - Reads endpoints, parameters, request bodies and responses of Minimal APIs and controllers.
+  - Compares them with a committed baseline and reports breaking, potentially breaking and safe changes.
+
+The other five packages are unchanged.
+
+## 0.1.2 (2026-12-15)
+
+No code changes.
+
+- Corrected every package README to match what the package does, and fixed code samples that didn't compile.
+
+## 0.1.1 (2026-12-15)
+
+No code changes.
+
+- Removed links to the source repository, which was private.
+- 0.1.0 is unlisted on nuget.org.
+
+## 0.1.0 (2026-12-15)
+
+First release:
+
+- **Keel.AspNetCore.Idempotency**: idempotency keys; retried requests get the stored response.
+- **Keel.AspNetCore.Problems**: map exceptions to RFC 9457 ProblemDetails, one line per type.
+- **Keel.Pagination**: keyset (cursor) pagination for any `IQueryable`, including EF Core.
+- **Keel.AspNetCore.Pagination**: cursor pagination for Minimal APIs.
+- **Keel.AspNetCore**: all of the above in one package.

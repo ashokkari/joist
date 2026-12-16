@@ -4,8 +4,12 @@
   <!-- Shared by every Keel package. All packages are versioned and released together. -->
   <PropertyGroup>
     <TargetFrameworks>net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
-    <Version>0.2.0</Version>
+    <Version>0.2.1</Version>
     <Authors>Keel contributors</Authors>
+    <Copyright>Copyright (c) 2026 Keel contributors</Copyright>
+    <PackageIcon>icon.png</PackageIcon>
+    <!-- Shown on nuget.org. Keep it in step with CHANGELOG.md. -->
+    <PackageReleaseNotes>0.2.1: no code changes; adds a package icon and release notes. Full history in CHANGELOG.md in the source repository.</PackageReleaseNotes>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
@@ -20,6 +24,7 @@
 
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />
+    <None Include="$(MSBuildThisFileDirectory)../icon.png" Pack="true" PackagePath="\" Visible="false" />
     <InternalsVisibleTo Include="Keel.Tests" />
   </ItemGroup>
 </Project>
