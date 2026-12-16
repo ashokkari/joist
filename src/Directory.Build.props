@@ -26,7 +26,7 @@
          that the baseline (the last release on nuget.org) had. Breaking changes need a new
          major version. After each release, set PackageValidationBaselineVersion to that version. -->
     <EnablePackageValidation>true</EnablePackageValidation>
-    <PackageValidationBaselineVersion>1.0.0</PackageValidationBaselineVersion>
+    <PackageValidationBaselineVersion>1.1.0</PackageValidationBaselineVersion>
   </PropertyGroup>
 
   <ItemGroup>

@@ -3,9 +3,6 @@
   <PropertyGroup>
     <Description>Redis store for Joist.AI.Budgets. Budgets are shared by every app instance and reserved atomically on the Redis server, so concurrent AI calls on several servers can't overspend a tenant's or user's budget.</Description>
     <PackageTags>ai;llm;microsoft-extensions-ai;cost;budget;tokens;governance;multi-tenant;redis;distributed</PackageTags>
-    <!-- New package: nothing to validate against until it has been released once. After its
-         first release, remove this line so it uses the shared baseline. -->
-    <PackageValidationBaselineVersion></PackageValidationBaselineVersion>
   </PropertyGroup>
 
   <ItemGroup>
