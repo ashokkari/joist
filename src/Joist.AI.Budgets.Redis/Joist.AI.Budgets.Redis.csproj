@@ -2,7 +2,9 @@
 
   <PropertyGroup>
     <Description>Redis store for Joist.AI.Budgets. Budgets are shared by every app instance and reserved atomically on the Redis server, so concurrent AI calls on several servers can't overspend a budget. Reservations of a crashed instance expire, and retries never count twice.</Description>
-    <PackageTags>ai;llm;microsoft-extensions-ai;cost;budget;tokens;governance;multi-tenant;redis;distributed</PackageTags>
+    <PackageTags>ai;llm;microsoft-extensions-ai;cost;budget;tokens;governance;multi-tenant;redis;distributed;native-aot</PackageTags>
+    <!-- Checked by the trimming and AOT analyzers on every build. -->
+    <IsAotCompatible>true</IsAotCompatible>
   </PropertyGroup>
 
   <ItemGroup>

@@ -2,6 +2,11 @@
 
 All Joist packages share one version number and are released together. This project follows [Semantic Versioning](https://semver.org/): from 1.0, public APIs only change incompatibly in a new major version.
 
+## Unreleased
+
+- `Joist.AspNetCore.Idempotency`, `Joist.AspNetCore.Idempotency.Redis`, `Joist.AspNetCore.Problems`, `Joist.AI.Budgets` and `Joist.AI.Budgets.Redis` are marked trimming and Native AOT compatible (`IsAotCompatible`), so the .NET trimming and AOT analyzers check them on every build. They already produced no trimming or AOT warnings; no code changed.
+- New `benchmarks/Joist.Benchmarks`: BenchmarkDotNet comparison of `Joist.Pagination` keyset pagination with `Skip`/`Take` on EF Core and SQLite.
+
 ## 1.2.0 (2026-12-17)
 
 New packages:
