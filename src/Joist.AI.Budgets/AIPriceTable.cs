@@ -49,9 +49,13 @@ public sealed class AIPriceTable
     public IReadOnlyCollection<string> Models => _prices.Keys;
 
     /// <summary>Finds the price for a model ID, by exact match or longest prefix.</summary>
-    public bool TryFind(string? modelId, out AIModelPrice price)
+    public bool TryFind(string? modelId, out AIModelPrice price) => TryFind(modelId, out _, out price);
+
+    /// <summary>Finds the price for a model ID, and the entry it matched, by exact match or longest prefix.</summary>
+    internal bool TryFind(string? modelId, out string entry, out AIModelPrice price)
     {
         price = null!;
+        entry = null!;
         if (string.IsNullOrWhiteSpace(modelId))
         {
             return false;
@@ -60,6 +64,7 @@ public sealed class AIPriceTable
         if (_prices.TryGetValue(modelId, out var exact))
         {
             price = exact;
+            entry = modelId;
             return true;
         }
 
@@ -70,6 +75,7 @@ public sealed class AIPriceTable
             {
                 bestLength = model.Length;
                 price = candidate;
+                entry = model;
             }
         }
 

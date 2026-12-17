@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Description>Cost control for AI calls made through Microsoft.Extensions.AI: per-tenant and per-user budgets that hold under concurrency, cost per request and feature, cheaper-model fallback, and runaway-loop limits.</Description>
+    <Description>Cost control for AI calls made through Microsoft.Extensions.AI: budgets per tenant, user, feature, model or project, hourly to lifetime and in any time zone, that hold under concurrency and survive crashes. Soft limits, prepaid credit and top-ups, cost per request and feature, tiered cheaper-model fallback, and runaway-loop limits.</Description>
     <PackageTags>ai;llm;openai;microsoft-extensions-ai;ichatclient;cost;budget;tokens;governance;multi-tenant</PackageTags>
   </PropertyGroup>
   <ItemGroup>

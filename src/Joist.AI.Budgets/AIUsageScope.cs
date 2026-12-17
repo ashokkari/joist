@@ -2,7 +2,7 @@ namespace Joist.AI.Budgets;
 
 /// <summary>
 /// Says who model calls are made for (tenant, user, feature) and adds up their tokens and cost.
-/// Start one per unit of work, such as an HTTP request or a background job, with <see cref="Begin"/>.
+/// Start one per unit of work, such as an HTTP request or a background job, with <see cref="Begin(string?, string?, string?)"/>.
 /// </summary>
 /// <remarks>
 /// The scope flows through <c>await</c> like other ambient context. Scopes can be nested: an inner scope
@@ -25,12 +25,33 @@ public sealed class AIUsageScope : IDisposable
     private bool _hasEstimates;
     private int _pending;
 
-    private AIUsageScope(AIUsageScope? parent, string? tenant, string? user, string? feature)
+    private static readonly IReadOnlyDictionary<string, string> s_noAttributes = new Dictionary<string, string>();
+
+    private AIUsageScope(AIUsageScope? parent, string? tenant, string? user, string? feature, IReadOnlyDictionary<string, string>? attributes)
     {
         _parent = parent;
         Tenant = Normalize(tenant) ?? parent?.Tenant;
         User = Normalize(user) ?? parent?.User;
         Feature = Normalize(feature) ?? parent?.Feature;
+
+        var inherited = parent?.Attributes ?? s_noAttributes;
+        if (attributes is null || attributes.Count == 0)
+        {
+            Attributes = inherited;
+        }
+        else
+        {
+            var merged = new Dictionary<string, string>(inherited, StringComparer.OrdinalIgnoreCase);
+            foreach (var (name, value) in attributes)
+            {
+                if (!string.IsNullOrWhiteSpace(name) && Normalize(value) is { } v)
+                {
+                    merged[name.Trim()] = v;
+                }
+            }
+
+            Attributes = merged;
+        }
     }
 
     /// <summary>The innermost scope on the current async flow, or null.</summary>
@@ -42,7 +63,23 @@ public sealed class AIUsageScope : IDisposable
     /// <param name="feature">The product feature making the calls, such as "support-chat". Used for cost attribution.</param>
     public static AIUsageScope Begin(string? tenant = null, string? user = null, string? feature = null)
     {
-        var scope = new AIUsageScope(s_current.Value, tenant, user, feature);
+        var scope = new AIUsageScope(s_current.Value, tenant, user, feature, null);
+        s_current.Value = scope;
+        return scope;
+    }
+
+    /// <summary>Starts a scope with attributes, such as the project, agent or workflow the calls are for.</summary>
+    /// <param name="tenant">The tenant the calls are made for.</param>
+    /// <param name="user">The user the calls are made for.</param>
+    /// <param name="feature">The product feature making the calls.</param>
+    /// <param name="attributes">
+    /// More dimensions for budgets and cost attribution, such as <c>["project"] = "alpha"</c> or
+    /// <c>["agent"] = "research"</c>. Budgets set with <see cref="AIBudgetOptions.PerAttribute"/> apply to them,
+    /// and every <see cref="AIUsageRecord"/> carries them. Inner scopes inherit and can override them.
+    /// </param>
+    public static AIUsageScope Begin(string? tenant, string? user, string? feature, IReadOnlyDictionary<string, string>? attributes)
+    {
+        var scope = new AIUsageScope(s_current.Value, tenant, user, feature, attributes);
         s_current.Value = scope;
         return scope;
     }
@@ -55,6 +92,9 @@ public sealed class AIUsageScope : IDisposable
 
     /// <summary>The feature, from this scope or an outer one.</summary>
     public string? Feature { get; }
+
+    /// <summary>Attributes such as project, agent or workflow, from this scope and outer ones. Names ignore case.</summary>
+    public IReadOnlyDictionary<string, string> Attributes { get; }
 
     /// <summary>Model calls completed in this scope.</summary>
     public int Calls { get { lock (_gate) { return _calls; } } }

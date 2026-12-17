@@ -10,7 +10,26 @@ New packages:
 - `Joist.AspNetCore.Analyzers`: a Roslyn analyzer for ASP.NET Core configuration mistakes (JOIST1001 to JOIST1014): CORS that throws or trusts every origin with credentials, middleware used without its services, endpoint settings without their middleware, forwarded headers that do nothing, middleware in the wrong order, insecure cookies, an unlimited request size, and the developer exception page outside Development. Optional best-practice rules are off by default.
 - `Joist.EntityFrameworkCore.Migrations`: migration safety checks (JOIST2001 to JOIST2012) for dropped tables and columns, renames, columns made required, lossy type changes, blocking index builds, uniqueness on existing data, destructive SQL and drop-and-add renames. They run in the IDE (an analyzer inside the package), in tests (`MigrationSafety.AssertSafe`), in CI (Markdown, JSON, SARIF and the GitHub Actions job summary) and at startup (`MigrateSafelyAsync`). Risks are accepted per migration with `[AllowUnsafeMigration]`, and a baseline skips migrations already in production.
 
-Existing packages have no API changes.
+`Joist.AI.Budgets`:
+
+- Budgets per feature (`PerFeature`, `ForFeature`), per feature within a tenant (`PerTenantFeature`), per model (`PerModel`, `ForModel`, grouping dated versions under their price entry) and per scope attribute such as project, agent or workflow (`PerAttribute`, `ForAttribute`, with `AIUsageScope.Begin(..., attributes)`).
+- Hourly, weekly and lifetime limits next to daily and monthly ones, in any time zone (`TimeZone`), with a configurable first day of the week and monthly billing day, also per tenant.
+- Soft limits (`AIBudgetLimits.Soft`) that alert without refusing, and several alert thresholds (`AlertThresholds`), including past 100%.
+- Top-ups and prepaid credit with `AIBudgetTopUps.AddAsync`, idempotent with an operation ID.
+- Fallback tiers (`AddFallback`, `FallbackTiers`) that switch to a cheaper model only when it can serve the call (tools, images, JSON schema output).
+- Reservations have an ID and expire (`ReservationTimeout`): reservations left by a crashed process are released by any instance, a late commit is still charged once, and repeated commits, releases and reservations count once.
+- `OnStoreFailure`: fail closed (the default), fail open, or fall back to in-process limits when the store can't be reached. Store failures while reserving now throw `AIUsageLimitException` with the new reason `StoreUnavailable` instead of the store's own exception. A failure while recording a call's cost no longer fails the call: it is retried once, then logged.
+- `AIBudgetStatus.EstimateCost`, `CanAffordAsync`, `GetAsync(AIBudgetTarget)` and `RecoverExpiredReservationsAsync`.
+- `AIUsageRecord` now has `RequestedModel`, `EstimatedCost`, `IsComplete` (false for an abandoned stream) and `Attributes`. Reasoning text in streams counts toward estimated output tokens.
+- New metrics: `joist.ai.fallbacks`, `joist.ai.budget.utilization`, `joist.ai.reservations.active`, `joist.ai.reservations.recovered` and `joist.ai.store.errors`.
+- `IAIUsageStore` has new members with default implementations (reservation requests with an ID and expiry, `RecoverExpiredReservationsAsync`, `AddTopUpAsync`), so stores written for 1.1 keep working.
+
+`Joist.AI.Budgets.Redis`:
+
+- Reservation records with expiry, recovery in batches (`MaxRecoveredPerRun`) and a bounded retention (`ReservationRetention`); idempotent reserve, commit and release; top-ups; lifetime counters that never expire; soft limits.
+- Refuses a `KeyPrefix` without a hash tag when connected to Redis Cluster.
+
+Other existing packages have no API changes.
 
 ## 1.1.0 (2026-12-16)
 

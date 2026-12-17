@@ -72,6 +72,7 @@ public sealed class BudgetChatClient : DelegatingChatClient
         string? model = null;
         long characters = 0;
         var received = false;
+        var complete = false;
         try
         {
             while (await updates.MoveNextAsync().ConfigureAwait(false))
@@ -90,11 +91,16 @@ public sealed class BudgetChatClient : DelegatingChatClient
                         case TextContent text:
                             characters += text.Text.Length;
                             break;
+                        case TextReasoningContent reasoning:
+                            characters += reasoning.Text.Length;
+                            break;
                     }
                 }
 
                 yield return update;
             }
+
+            complete = true;
         }
         finally
         {
@@ -103,7 +109,7 @@ public sealed class BudgetChatClient : DelegatingChatClient
             // A stream that produced output is charged even if it failed or was abandoned part way.
             if (received)
             {
-                await _engine.CompleteAsync(lease, usage, model, characters).ConfigureAwait(false);
+                await _engine.CompleteAsync(lease, usage, model, characters, complete).ConfigureAwait(false);
             }
             else
             {

@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <Description>Redis store for Joist.AI.Budgets. Budgets are shared by every app instance and reserved atomically on the Redis server, so concurrent AI calls on several servers can't overspend a tenant's or user's budget.</Description>
+    <Description>Redis store for Joist.AI.Budgets. Budgets are shared by every app instance and reserved atomically on the Redis server, so concurrent AI calls on several servers can't overspend a budget. Reservations of a crashed instance expire, and retries never count twice.</Description>
     <PackageTags>ai;llm;microsoft-extensions-ai;cost;budget;tokens;governance;multi-tenant;redis;distributed</PackageTags>
   </PropertyGroup>
 

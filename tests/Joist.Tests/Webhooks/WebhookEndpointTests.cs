@@ -134,7 +134,13 @@ public class WebhookEndpointTests
             await Task.Delay(10);
         }
 
-        await Task.Delay(200);
+        // Hold the first delivery until every duplicate has been answered, however slow the machine.
+        var deadline = DateTime.UtcNow.AddSeconds(30);
+        while (requests.Count(r => r.IsCompleted) < 19 && DateTime.UtcNow < deadline)
+        {
+            await Task.Delay(10);
+        }
+
         release.SetResult();
         var statuses = (await Task.WhenAll(requests)).Select(r => r.StatusCode).ToList();
 
