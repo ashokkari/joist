@@ -2,9 +2,6 @@
   <PropertyGroup>
     <Description>Receive webhooks safely in ASP.NET Core: signature verification for Stripe, GitHub, Shopify, Slack, Twilio, Standard Webhooks (Svix, Clerk, Resend) and any HMAC scheme, timestamp and replay checks, duplicate detection, background processing with retries and a dead-letter store, and per-tenant secrets.</Description>
     <PackageTags>aspnetcore;minimal-api;webhooks;webhook;hmac;signature;stripe;github;shopify;slack;twilio;svix;standard-webhooks;replay;idempotency</PackageTags>
-    <!-- New package: nothing to validate against until it has been released once. After its
-         first release, remove this line so it uses the shared baseline. -->
-    <PackageValidationBaselineVersion></PackageValidationBaselineVersion>
   </PropertyGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
