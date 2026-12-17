@@ -1,0 +1,43 @@
+name: Bug report
+description: Something in a Joist package doesn't work as documented.
+labels: [bug]
+body:
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      multiple: true
+      options:
+        - Joist.AspNetCore
+        - Joist.AspNetCore.Idempotency
+        - Joist.AspNetCore.Idempotency.Redis
+        - Joist.AspNetCore.Problems
+        - Joist.Pagination
+        - Joist.AspNetCore.Pagination
+        - Joist.AI.Budgets
+        - Joist.AI.Budgets.Redis
+        - Joist.AspNetCore.ApiContracts
+        - Joist.AspNetCore.Webhooks
+        - Joist.AspNetCore.Analyzers
+        - Joist.EntityFrameworkCore.Migrations
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Joist version and .NET version
+      placeholder: Joist 1.2.0 on .NET 10
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Smallest code that shows it
+      description: A Program.cs or test is ideal. Remove secrets and connection strings.
+      render: csharp

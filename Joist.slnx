@@ -17,6 +17,9 @@
   <Folder Name="/tests/">
     <Project Path="tests/Joist.Tests/Joist.Tests.csproj" />
   </Folder>
+  <Folder Name="/benchmarks/">
+    <Project Path="benchmarks/Joist.Benchmarks/Joist.Benchmarks.csproj" />
+  </Folder>
   <Folder Name="/samples/">
     <Project Path="samples/Joist.Sample/Joist.Sample.csproj" />
   </Folder>

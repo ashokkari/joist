@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest something a Joist package should do, or a new package.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: Describe the situation in your app, not only the API you have in mind.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like Joist to do?
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you handle it today?

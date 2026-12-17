@@ -2,6 +2,11 @@
 
 # Joist
 
+[![CI](https://github.com/ashokkari/joist/actions/workflows/ci.yml/badge.svg)](https://github.com/ashokkari/joist/actions/workflows/ci.yml)
+[![NuGet](https://img.shields.io/nuget/v/Joist.AspNetCore?label=nuget)](https://www.nuget.org/profiles/ashokkari)
+![.NET](https://img.shields.io/badge/.NET-8%20%7C%209%20%7C%2010%20%7C%2011-512BD4)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 **Small packages for the parts of ASP.NET Core and .NET AI apps that every team ends up writing themselves.** Install only the ones you need.
 
 > Formerly published as `Keel.*` (up to 0.2.1). To upgrade, see [the 1.0.0 changelog](CHANGELOG.md#100-2026-12-16).
@@ -22,6 +27,8 @@
 | [`Joist.EntityFrameworkCore.Migrations`](src/Joist.EntityFrameworkCore.Migrations) [![NuGet](https://img.shields.io/nuget/v/Joist.EntityFrameworkCore.Migrations)](https://www.nuget.org/packages/Joist.EntityFrameworkCore.Migrations) | A scaffolded migration drops a column or locks a big table during a deploy. Flags data loss, renames that break rolling deploys and blocking index builds, in the IDE, in tests, in CI reports and at startup. |
 
 Every package targets .NET 8, 9, 10 and 11, except `Joist.AspNetCore.Analyzers`, which runs in the compiler and adds nothing to your app. They depend only on .NET and ASP.NET Core, except `Joist.AI.Budgets`, which builds on Microsoft.Extensions.AI, the two Redis stores, which use StackExchange.Redis, and `Joist.EntityFrameworkCore.Migrations`, which builds on EF Core. All packages share one version number and are released together; see the [changelog](CHANGELOG.md). They follow semantic versioning: public APIs only change incompatibly in a new major version, and every release is checked against the previous one to make sure.
+
+`Joist.AspNetCore.Idempotency`, `Joist.AspNetCore.Idempotency.Redis`, `Joist.AspNetCore.Problems`, `Joist.AI.Budgets` and `Joist.AI.Budgets.Redis` are trimming and Native AOT compatible: the .NET trimming and AOT analyzers check them on every build.
 
 ## Quick start (ASP.NET Core essentials)
 
@@ -69,6 +76,7 @@ src/
   Joist.EntityFrameworkCore.Migrations.Analyzers/  its Roslyn analyzer (shipped inside it)
 tests/Joist.Tests/                tests for all packages, run on .NET 8, 9, 10 and 11
 samples/Joist.Sample/             runnable app + requests.http
+benchmarks/Joist.Benchmarks/      BenchmarkDotNet: keyset vs Skip/Take pagination
 ```
 
 ## Building
@@ -91,7 +99,7 @@ Add the release to [CHANGELOG.md](CHANGELOG.md) and `PackageReleaseNotes` in `sr
 
 ## Contributing and security
 
-Issues and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities privately, as described in [SECURITY.md](SECURITY.md).
+If Joist saves you time, a ⭐ on GitHub helps other developers find it. Issues and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities privately, as described in [SECURITY.md](SECURITY.md).
 
 ## License
 
