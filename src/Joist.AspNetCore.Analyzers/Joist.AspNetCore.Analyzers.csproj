@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- A Roslyn analyzer: it runs inside the compiler, so it targets netstandard2.0 and ships in the
+       package's analyzers folder instead of lib. Apps get it at build time only. -->
+  <PropertyGroup>
+    <TargetFrameworks>netstandard2.0</TargetFrameworks>
+    <Description>Build-time checks for ASP.NET Core apps that catch production mistakes: middleware that throws at startup because its services are missing, settings that silently do nothing (forwarded headers, rate limiting and CORS without their middleware), unsafe CORS and cookies, middleware in the wrong order, and stack traces shown in production. Quiet by design: optional best practices are off by default.</Description>
+    <PackageTags>aspnetcore;analyzer;roslyn;production;security;cors;cookies;middleware;forwarded-headers;rate-limiting;health-checks;diagnostics</PackageTags>
+    <IsRoslynComponent>true</IsRoslynComponent>
+    <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <DevelopmentDependency>true</DevelopmentDependency>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <!-- No lib folder, so no public API to validate and no symbols package. -->
+    <EnablePackageValidation>false</EnablePackageValidation>
+    <IncludeSymbols>false</IncludeSymbols>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);NU5128</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" PrivateAssets="all" />
+    <None Include="$(MSBuildThisFileDirectory)bin/$(Configuration)/netstandard2.0/$(AssemblyName).dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+  </ItemGroup>
+</Project>

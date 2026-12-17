@@ -10,6 +10,7 @@
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <PackageReference Include="Microsoft.AspNetCore.TestHost" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
     <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
     <PackageReference Include="xunit" />
@@ -30,6 +31,10 @@
     <ProjectReference Include="..\..\src\Joist.AspNetCore.ApiContracts\Joist.AspNetCore.ApiContracts.csproj" />
     <ProjectReference Include="..\..\src\Joist.AspNetCore.Idempotency.Redis\Joist.AspNetCore.Idempotency.Redis.csproj" />
     <ProjectReference Include="..\..\src\Joist.AI.Budgets.Redis\Joist.AI.Budgets.Redis.csproj" />
+    <ProjectReference Include="..\..\src\Joist.AspNetCore.Webhooks\Joist.AspNetCore.Webhooks.csproj" />
+    <ProjectReference Include="..\..\src\Joist.AspNetCore.Analyzers\Joist.AspNetCore.Analyzers.csproj" />
+    <ProjectReference Include="..\..\src\Joist.EntityFrameworkCore.Migrations\Joist.EntityFrameworkCore.Migrations.csproj" />
+    <ProjectReference Include="..\..\src\Joist.EntityFrameworkCore.Migrations.Analyzers\Joist.EntityFrameworkCore.Migrations.Analyzers.csproj" />
   </ItemGroup>
 
 </Project>

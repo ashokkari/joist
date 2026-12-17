@@ -1,0 +1,7 @@
+<Project>
+  <!-- Lets the analyzer read <JoistMigrationBaseline> from the project file: migrations up to and
+       including that one are already in production, so they aren't checked. -->
+  <ItemGroup>
+    <CompilerVisibleProperty Include="JoistMigrationBaseline" />
+  </ItemGroup>
+</Project>

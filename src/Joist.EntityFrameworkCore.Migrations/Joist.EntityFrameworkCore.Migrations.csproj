@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Catch dangerous EF Core migrations before they reach production: dropped tables and columns, renames that break rolling deploys, columns made required over NULL data, lossy type changes, index builds that block writes, uniqueness added to existing data, and destructive raw SQL. Checks run as you type (a Roslyn analyzer), in tests, in CI with Markdown, JSON and SARIF reports, and at startup before migrations are applied.</Description>
+    <PackageTags>efcore;entity-framework-core;migrations;migration;safety;zero-downtime;analyzer;roslyn;sql-server;postgresql;sqlite;ci;sarif</PackageTags>
+    <!-- New package: nothing to validate against until it has been released once. After its
+         first release, remove this line so it uses the shared baseline. -->
+    <PackageValidationBaselineVersion></PackageValidationBaselineVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
+    <!-- The analyzer ships inside this package, so installing it is enough to get warnings in the IDE. -->
+    <ProjectReference Include="..\Joist.EntityFrameworkCore.Migrations.Analyzers\Joist.EntityFrameworkCore.Migrations.Analyzers.csproj"
+                      ReferenceOutputAssembly="false" PrivateAssets="all" />
+    <None Include="..\Joist.EntityFrameworkCore.Migrations.Analyzers\bin\$(Configuration)\netstandard2.0\Joist.EntityFrameworkCore.Migrations.Analyzers.dll"
+          Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    <None Include="buildTransitive\Joist.EntityFrameworkCore.Migrations.props" Pack="true" PackagePath="buildTransitive;build" />
+  </ItemGroup>
+</Project>

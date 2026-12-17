@@ -2,6 +2,16 @@
 
 All Joist packages share one version number and are released together. This project follows [Semantic Versioning](https://semver.org/): from 1.0, public APIs only change incompatibly in a new major version.
 
+## Unreleased
+
+New packages:
+
+- `Joist.AspNetCore.Webhooks`: receive webhooks safely. Verifies signatures for Stripe, GitHub, Shopify, Slack, Twilio, Standard Webhooks (Svix, Clerk, Resend) and any HMAC scheme, with secret rotation and per-tenant secrets. Rejects stale and replayed requests, processes a redelivered event once (using the `Joist.AspNetCore.Idempotency` stores, Redis included), and can run handlers in the background with retries, a dead-letter store and admin endpoints. Works with Minimal APIs (`MapWebhook`, `WithWebhook`), handler classes (`IWebhookHandler`), controllers (`[Webhook]`) and a manual `IWebhookReceiver`.
+- `Joist.AspNetCore.Analyzers`: a Roslyn analyzer for ASP.NET Core configuration mistakes (JOIST1001 to JOIST1014): CORS that throws or trusts every origin with credentials, middleware used without its services, endpoint settings without their middleware, forwarded headers that do nothing, middleware in the wrong order, insecure cookies, an unlimited request size, and the developer exception page outside Development. Optional best-practice rules are off by default.
+- `Joist.EntityFrameworkCore.Migrations`: migration safety checks (JOIST2001 to JOIST2012) for dropped tables and columns, renames, columns made required, lossy type changes, blocking index builds, uniqueness on existing data, destructive SQL and drop-and-add renames. They run in the IDE (an analyzer inside the package), in tests (`MigrationSafety.AssertSafe`), in CI (Markdown, JSON, SARIF and the GitHub Actions job summary) and at startup (`MigrateSafelyAsync`). Risks are accepted per migration with `[AllowUnsafeMigration]`, and a baseline skips migrations already in production.
+
+Existing packages have no API changes.
+
 ## 1.1.0 (2026-12-16)
 
 New packages, for apps that run on more than one server:

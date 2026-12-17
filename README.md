@@ -17,8 +17,11 @@
 | [`Joist.AspNetCore.Idempotency.Redis`](src/Joist.AspNetCore.Idempotency.Redis) [![NuGet](https://img.shields.io/nuget/v/Joist.AspNetCore.Idempotency.Redis)](https://www.nuget.org/packages/Joist.AspNetCore.Idempotency.Redis) | Idempotency keys shared by every server. Each key is claimed atomically in Redis, so a request retried on several servers at once still runs once. |
 | [`Joist.AI.Budgets.Redis`](src/Joist.AI.Budgets.Redis) [![NuGet](https://img.shields.io/nuget/v/Joist.AI.Budgets.Redis)](https://www.nuget.org/packages/Joist.AI.Budgets.Redis) | AI budgets shared by every server. Spending is reserved atomically in Redis, so concurrent calls on several servers can't overspend a budget. |
 | [`Joist.AspNetCore.ApiContracts`](src/Joist.AspNetCore.ApiContracts) [![NuGet](https://img.shields.io/nuget/v/Joist.AspNetCore.ApiContracts)](https://www.nuget.org/packages/Joist.AspNetCore.ApiContracts) | A renamed property passes every test and breaks every client. One unit test compares your API with a committed baseline and explains what would break. |
+| [`Joist.AspNetCore.Webhooks`](src/Joist.AspNetCore.Webhooks) [![NuGet](https://img.shields.io/nuget/v/Joist.AspNetCore.Webhooks)](https://www.nuget.org/packages/Joist.AspNetCore.Webhooks) | Anyone can post to your webhook URL, and providers deliver the same event more than once. Verifies Stripe, GitHub, Shopify, Slack, Twilio, Standard Webhooks and custom HMAC signatures, rejects replays, processes each event once, and retries slow handlers in the background with a dead-letter store. |
+| [`Joist.AspNetCore.Analyzers`](src/Joist.AspNetCore.Analyzers) [![NuGet](https://img.shields.io/nuget/v/Joist.AspNetCore.Analyzers)](https://www.nuget.org/packages/Joist.AspNetCore.Analyzers) | Mistakes that only show up in production: middleware that throws at startup, rate limits and forwarded headers that silently do nothing, unsafe CORS and cookies, middleware in the wrong order. Reported at build time, with few false alarms. |
+| [`Joist.EntityFrameworkCore.Migrations`](src/Joist.EntityFrameworkCore.Migrations) [![NuGet](https://img.shields.io/nuget/v/Joist.EntityFrameworkCore.Migrations)](https://www.nuget.org/packages/Joist.EntityFrameworkCore.Migrations) | A scaffolded migration drops a column or locks a big table during a deploy. Flags data loss, renames that break rolling deploys and blocking index builds, in the IDE, in tests, in CI reports and at startup. |
 
-Every package targets .NET 8, 9, 10 and 11. They depend only on .NET and ASP.NET Core, except `Joist.AI.Budgets`, which builds on Microsoft.Extensions.AI, and the two Redis stores, which use StackExchange.Redis. All packages share one version number and are released together; see the [changelog](CHANGELOG.md). They follow semantic versioning: public APIs only change incompatibly in a new major version, and every release is checked against the previous one to make sure.
+Every package targets .NET 8, 9, 10 and 11, except `Joist.AspNetCore.Analyzers`, which runs in the compiler and adds nothing to your app. They depend only on .NET and ASP.NET Core, except `Joist.AI.Budgets`, which builds on Microsoft.Extensions.AI, the two Redis stores, which use StackExchange.Redis, and `Joist.EntityFrameworkCore.Migrations`, which builds on EF Core. All packages share one version number and are released together; see the [changelog](CHANGELOG.md). They follow semantic versioning: public APIs only change incompatibly in a new major version, and every release is checked against the previous one to make sure.
 
 ## Quick start (ASP.NET Core essentials)
 
@@ -60,6 +63,10 @@ src/
   Joist.AspNetCore.ApiContracts/  breaking-change detection for APIs
   Joist.AspNetCore.Idempotency.Redis/  Redis store for idempotency keys
   Joist.AI.Budgets.Redis/         Redis store for AI budgets
+  Joist.AspNetCore.Webhooks/      webhook signature verification, deduplication, retries
+  Joist.AspNetCore.Analyzers/     Roslyn analyzer for ASP.NET Core production mistakes
+  Joist.EntityFrameworkCore.Migrations/            migration safety checks and reports
+  Joist.EntityFrameworkCore.Migrations.Analyzers/  its Roslyn analyzer (shipped inside it)
 tests/Joist.Tests/                tests for all packages, run on .NET 8, 9, 10 and 11
 samples/Joist.Sample/             runnable app + requests.http
 ```

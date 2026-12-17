@@ -30,6 +30,10 @@
     <!-- The Redis stores only call APIs that 2.x and 3.x share. CI also runs their tests with the
          latest 3.x client (see JoistTestRedisClientVersion in the test project). -->
     <PackageVersion Include="StackExchange.Redis" Version="2.13.26" />
+    <!-- Analyzers run inside the compiler: 4.8 is the Roslyn version of the .NET 8 SDK, the oldest
+         SDK that builds for the frameworks Joist supports. -->
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="4.8.0" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="8.0.34" />
   </ItemGroup>
 
   <ItemGroup>

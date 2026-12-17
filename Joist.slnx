@@ -9,6 +9,10 @@
     <Project Path="src/Joist.AspNetCore.ApiContracts/Joist.AspNetCore.ApiContracts.csproj" />
     <Project Path="src/Joist.AspNetCore.Idempotency.Redis/Joist.AspNetCore.Idempotency.Redis.csproj" />
     <Project Path="src/Joist.AI.Budgets.Redis/Joist.AI.Budgets.Redis.csproj" />
+    <Project Path="src/Joist.AspNetCore.Webhooks/Joist.AspNetCore.Webhooks.csproj" />
+    <Project Path="src/Joist.AspNetCore.Analyzers/Joist.AspNetCore.Analyzers.csproj" />
+    <Project Path="src/Joist.EntityFrameworkCore.Migrations/Joist.EntityFrameworkCore.Migrations.csproj" />
+    <Project Path="src/Joist.EntityFrameworkCore.Migrations.Analyzers/Joist.EntityFrameworkCore.Migrations.Analyzers.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Joist.Tests/Joist.Tests.csproj" />
