@@ -142,7 +142,13 @@ public sealed class RedisIdempotencyStoreTests : IAsyncLifetime
             await Task.Delay(10);
         }
 
-        await Task.Delay(200);
+        // Hold the first request until every retry has been answered, however slow the machine.
+        var deadline = DateTime.UtcNow.AddSeconds(30);
+        while (sends.Count(s => s.IsCompleted) < 19 && DateTime.UtcNow < deadline)
+        {
+            await Task.Delay(10);
+        }
+
         release.SetResult();
         var responses = await Task.WhenAll(sends);
 

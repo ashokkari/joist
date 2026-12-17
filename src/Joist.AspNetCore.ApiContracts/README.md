@@ -10,6 +10,14 @@ It works for Minimal APIs and controllers, with no OpenAPI document or extra too
 dotnet add package Joist.AspNetCore.ApiContracts
 ```
 
+## Example
+
+The next release of an orders API changes `id` from `int` to `long`, sends `status` as a string instead of a number, removes `customerEmail`, adds a required `tenant` query parameter, returns `200` instead of `201` and removes `DELETE /orders/{id}`. It all compiles and every test passes. The contract test fails instead, with this message:
+
+![Test failure: 9 breaking changes listed per endpoint, including a removed endpoint, a new required parameter, removed properties, int64 ids and a status code that is no longer returned; 1 potentially breaking and 3 safe changes](https://raw.githubusercontent.com/ashokkari/joist/main/docs/images/api-contracts.png)
+
+Real output for those changes. Clients such as mobile apps that can't all be updated at once, partner integrations and generated SDKs keep working, because the breaking change is caught in the pull request instead of in their error logs.
+
 ## Usage
 
 Add one test to your API's test project:

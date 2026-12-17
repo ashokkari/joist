@@ -8,6 +8,14 @@ Targets .NET 8, 9, 10 and 11.
 dotnet add package Joist.AspNetCore.Idempotency
 ```
 
+## Example
+
+A phone app sends `POST /payments`. The card is charged, but the connection drops before the response arrives, so the app retries. Without idempotency the customer pays twice. With it, the retry gets the first response back and the handler doesn't run again:
+
+![Terminal: the first POST returns 201 Created, the retry returns the same 201 with Idempotent-Replayed: true, the same key with a different amount returns 422, and the server log shows one charge](https://raw.githubusercontent.com/ashokkari/joist/main/docs/images/idempotency.png)
+
+Real output from a sample app. The retry replays the stored `201`, a different body with the same key is rejected with `422`, and the server log shows one charge. The same protection fits order placement, sign-ups, transfers, sending emails or SMS, and any `POST` a client may repeat after a timeout.
+
 ## Usage
 
 ```csharp

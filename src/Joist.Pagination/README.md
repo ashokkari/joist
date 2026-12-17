@@ -12,6 +12,14 @@ Targets .NET 8, 9, 10 and 11.
 dotnet add package Joist.Pagination
 ```
 
+## Example
+
+An orders table grows to a million rows. A grid, an infinite scroll or a sync job pages through it with `Skip` and `Take`. Every page gets slower, because the database still reads and discards all the rows before the offset. And when a row is deleted between two pages, the next page silently skips one:
+
+![Terminal: on 1,000,000 rows Skip/Take takes 13.5 ms and ToCursorPageAsync 0.54 ms; after a row is deleted, Skip/Take page 2 misses order 4 while ToCursorPageAsync returns 4, 5, 6](https://raw.githubusercontent.com/ashokkari/joist/main/docs/images/pagination.png)
+
+Real output from a console app using EF Core and SQLite on a laptop. Timings depend on the database and the data, but the pattern holds: `ToCursorPageAsync` uses an index seek (`WHERE Id > @Value`) instead of an `OFFSET`, so page 40,000 costs the same as page 1, and no row is skipped or repeated when data changes between requests.
+
 ## Usage
 
 ```csharp

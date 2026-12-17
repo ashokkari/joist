@@ -15,6 +15,14 @@ Targets .NET 8, 9, 10 and 11. If you only need one feature, install that package
 dotnet add package Joist.AspNetCore
 ```
 
+## Example
+
+An online shop's API: payments that must not be charged twice, errors that clients can parse, and product lists that page quickly. `AddJoist()` and `UseJoist()` give all three. This is a retried payment, from a sample app that uses this package:
+
+![Terminal: the first POST /payments returns 201, the retry replays the same 201 with Idempotent-Replayed: true, the same key with a different amount returns 422, and the server log shows one charge](https://raw.githubusercontent.com/ashokkari/joist/main/docs/images/idempotency.png)
+
+Each package's page shows its own example: [error responses](https://www.nuget.org/packages/Joist.AspNetCore.Problems), [paging an API](https://www.nuget.org/packages/Joist.AspNetCore.Pagination) and [why cursors beat `Skip`/`Take`](https://www.nuget.org/packages/Joist.Pagination).
+
 ## Usage, with defaults
 
 ```csharp

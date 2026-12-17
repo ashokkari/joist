@@ -10,6 +10,14 @@ Targets .NET 8, 9, 10 and 11, with EF Core 8 or later and any relational provide
 dotnet add package Joist.EntityFrameworkCore.Migrations
 ```
 
+## Example
+
+A tidy-up migration renames a column, drops another, makes a third required and adds an index. It passes every test against an empty database. In production, the app version still running during the deploy fails on the renamed column, the dropped data is gone, the `NOT NULL` change fails on existing NULLs, and the index blocks writes to a large table while it builds:
+
+![Terminal: dotnet build warns JOIST2003, JOIST2002, JOIST2005 and JOIST2008 on the migration's lines; the runtime check reports the same four findings, two of them as errors, each with a safer way to make the change](https://raw.githubusercontent.com/ashokkari/joist/main/docs/images/migrations.png)
+
+Real output for that migration. In the IDE and the build every finding is a warning, so a freshly scaffolded migration doesn't break your build; the checks in tests, CI and at startup use each rule's severity, shown in [the rules table](#rules).
+
 ## In the IDE and the build
 
 Installing the package adds a Roslyn analyzer that checks the `Up` method of every migration. A freshly scaffolded migration that drops a column shows a warning right away:

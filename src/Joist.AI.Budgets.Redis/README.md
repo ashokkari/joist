@@ -8,6 +8,14 @@ Targets .NET 8, 9, 10 and 11. Works with StackExchange.Redis 2.13 and later, inc
 dotnet add package Joist.AI.Budgets.Redis
 ```
 
+## Example
+
+A tenant buys prepaid AI credit, and the app runs on several servers. Every server must see the same balance, a payment that is reported twice must be credited once, and a server that crashes in the middle of a call must not hold the credit forever:
+
+![Terminal: a $0.05 top-up applied twice is credited once; two servers spending at once stop after four calls with $0.0084 left; a server killed mid-call leaves $0.0104 reserved, which another server releases once it expires](https://raw.githubusercontent.com/ashokkari/joist/main/docs/images/ai-budgets-redis.png)
+
+Real output from a console app run as separate processes against one Redis. The two servers together make only the four calls the credit covers. The crashed call's reservation is released after `ReservationTimeout`, set to 5 seconds here so the example is short (the default is 10 minutes).
+
 ## Usage
 
 ```csharp

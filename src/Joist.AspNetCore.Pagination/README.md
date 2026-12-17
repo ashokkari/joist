@@ -8,6 +8,14 @@ It builds on [Joist.Pagination](https://www.nuget.org/packages/Joist.Pagination)
 dotnet add package Joist.AspNetCore.Pagination
 ```
 
+## Example
+
+A public `GET /products` endpoint for a mobile catalogue with infinite scroll. The endpoint is one line, the client follows `nextCursor` until `hasMore` is false, and a tampered or truncated cursor is the client's error, not a server crash:
+
+![Terminal: GET /products?limit=3 returns three items with nextCursor and hasMore true; following the cursor returns the next three; an invalid cursor returns 400 Invalid cursor](https://raw.githubusercontent.com/ashokkari/joist/main/docs/images/pagination-api.png)
+
+Real output from a sample app backed by EF Core. The same endpoint shape works for activity feeds, admin tables, exports and any list that clients page through.
+
 ## Usage
 
 ```csharp

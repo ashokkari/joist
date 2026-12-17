@@ -15,6 +15,14 @@ Targets .NET 8, 9, 10 and 11.
 dotnet add package Joist.AI.Budgets
 ```
 
+## Example
+
+A SaaS product has an AI support chat. One customer's script calls it in a loop, or an agent keeps repeating the same tool call, and the month's model bill arrives with a surprise. With a daily budget per tenant, calls get cheaper as the budget runs low, an alert fires, and the call that would overspend is refused before it is sent to the provider:
+
+![Terminal: calls cost $0.0104 on gpt-4.1 until 80% of the $0.05 daily budget, then switch to gpt-4.1-mini at $0.0021, an alert fires at 90%, call 9 is refused before sending; an agent repeating the same messages is stopped on the fourth attempt](https://raw.githubusercontent.com/ashokkari/joist/main/docs/images/ai-budgets.png)
+
+Real output from a console app using this package. The model is a stand-in that reports about 2,000 input and 800 output tokens per call, priced at gpt-4.1 and gpt-4.1-mini rates; the budget is $0.05 so the example is short. The same setup caps spend per user, per feature or per model, and enforces prepaid credit or free-tier limits.
+
 ## Usage
 
 ```csharp

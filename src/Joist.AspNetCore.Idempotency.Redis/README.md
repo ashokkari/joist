@@ -8,6 +8,14 @@ Targets .NET 8, 9, 10 and 11. Works with StackExchange.Redis 2.13 and later, inc
 dotnet add package Joist.AspNetCore.Idempotency.Redis
 ```
 
+## Example
+
+Behind a load balancer, a client's retries can land on different servers. With the in-memory store each server keeps its own keys, so two servers can both run the request. With Redis they share them:
+
+![Terminal: four simultaneous retries across two servers give one 201 and three 409s, later retries on both servers replay the stored 201, and the logs show one charge](https://raw.githubusercontent.com/ashokkari/joist/main/docs/images/idempotency-redis.png)
+
+Real output from two instances of a sample app sharing one Redis. Four retries arrive at the same moment: one runs, the others get `409` with `Retry-After`. Later retries on either server get the stored response, and there is one charge in total.
+
 ## Usage
 
 ```csharp

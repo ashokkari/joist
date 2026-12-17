@@ -8,6 +8,14 @@ Targets .NET 8, 9, 10 and 11.
 dotnet add package Joist.AspNetCore.Problems
 ```
 
+## Example
+
+An endpoint throws `OrderNotFoundException`. Without a mapping, the client gets a bare `500`, or a stack trace if the developer exception page leaks into production. With one line of configuration it gets a `404` in the standard ProblemDetails format, and an unexpected exception gets a `500` that reveals nothing internal:
+
+![Terminal: GET /orders/42 returns 404 application/problem+json titled Order not found; GET /reports/export, which throws an exception containing a connection string, returns a plain 500 with only a traceId](https://raw.githubusercontent.com/ashokkari/joist/main/docs/images/problems.png)
+
+Real output from a sample app. The `/reports/export` handler throws an exception whose message contains a connection string and password; none of it reaches the client. The response carries a `traceId`, so support can find the request in your logs and traces from what a user reports.
+
 ## Usage
 
 ```csharp

@@ -10,6 +10,14 @@ dotnet add package Joist.AspNetCore.Analyzers
 
 It is a development dependency: it runs in the compiler and the IDE, and adds nothing to your app's output. It needs the .NET 8 SDK or later, and checks apps on any ASP.NET Core version.
 
+## Example
+
+Each of these lines compiles, passes code review easily and fails only in production: the CORS policy throws at startup, authentication runs after authorization, the rate limit and health checks are never wired up, and stack traces are shown to every caller. With the package installed, the build points at each one:
+
+![Terminal: dotnet build reports error JOIST1001 for AllowAnyOrigin with AllowCredentials and warnings JOIST1003 to JOIST1009 for middleware order, missing services, an insecure cookie and the developer exception page](https://raw.githubusercontent.com/ashokkari/joist/main/docs/images/analyzers.png)
+
+Real `dotnet build` output for a small `Program.cs` with eight mistakes. The same diagnostics appear in Visual Studio, Rider and VS Code as you type.
+
 ## Rules
 
 | Rule | Default | Finds |

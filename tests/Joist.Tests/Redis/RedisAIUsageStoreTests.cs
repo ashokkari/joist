@@ -103,11 +103,12 @@ public sealed class RedisAIUsageStoreTests : IAsyncLifetime
     public async Task Counters_expire_when_their_period_ends()
     {
         var store = Store(_first!);
-        var check = new AIBudgetCheck("day", 1m, DateTimeOffset.UtcNow.AddMilliseconds(300));
+        // Wide enough that a slow CI machine reads the counter before it expires.
+        var check = new AIBudgetCheck("day", 1m, DateTimeOffset.UtcNow.AddSeconds(3));
         await store.CommitAsync(await store.TryReserveAsync([check], 0.5m), 0.5m);
         Assert.Equal(0.5m, (await store.GetBalanceAsync("day")).Spent);
 
-        await Task.Delay(700);
+        await Task.Delay(3500);
 
         Assert.Equal(new AIBudgetBalance(0, 0), await store.GetBalanceAsync("day"));
     }

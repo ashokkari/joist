@@ -8,6 +8,14 @@ Targets .NET 8, 9, 10 and 11.
 dotnet add package Joist.AspNetCore.Webhooks
 ```
 
+## Example
+
+A shop fulfils orders when Stripe sends `checkout.session.completed`. Anyone who finds the URL can post a fake event, and Stripe itself redelivers events when it doesn't get a timely answer. Without checks, the first ships free goods and the second ships an order twice:
+
+![Terminal: a forged Stripe event is rejected with 401, the real signed event returns 200, its redelivery returns 200 with Webhook-Duplicate: true, and the server log shows the order fulfilled once](https://raw.githubusercontent.com/ashokkari/joist/main/docs/images/webhooks.png)
+
+Real output from a sample app. The forged event never reaches your code, the real one does, and the redelivery is acknowledged so Stripe stops retrying, but the handler doesn't run again. The same applies to GitHub pushes, Shopify orders, Slack commands, Twilio messages and any Standard Webhooks sender such as Clerk or Resend.
+
 ## Usage
 
 ```csharp
