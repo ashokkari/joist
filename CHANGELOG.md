@@ -2,7 +2,7 @@
 
 All Joist packages share one version number and are released together. This project follows [Semantic Versioning](https://semver.org/): from 1.0, public APIs only change incompatibly in a new major version.
 
-## Unreleased
+## 1.2.0 (2026-12-17)
 
 New packages:
 
@@ -30,6 +30,8 @@ New packages:
 - Refuses a `KeyPrefix` without a hash tag when connected to Redis Cluster.
 
 Other existing packages have no API changes.
+
+Documentation: every package README now opens with a worked example and a screenshot of real output.
 
 ## 1.1.0 (2026-12-16)
 

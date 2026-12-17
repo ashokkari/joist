@@ -4,12 +4,12 @@
   <!-- Shared by every Joist package. All packages are versioned and released together. -->
   <PropertyGroup>
     <TargetFrameworks>net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
-    <Version>1.1.0</Version>
+    <Version>1.2.0</Version>
     <Authors>Joist contributors</Authors>
     <Copyright>Copyright (c) 2026 Joist contributors</Copyright>
     <PackageIcon>icon.png</PackageIcon>
     <!-- Shown on nuget.org. Keep it in step with CHANGELOG.md. -->
-    <PackageReleaseNotes>1.1.0: new Redis stores for apps that run on more than one server. Joist.AspNetCore.Idempotency.Redis claims each idempotency key atomically, so a request retried on several servers at once runs once. Joist.AI.Budgets.Redis reserves AI spending atomically, so concurrent calls on several servers can't overspend a budget. No changes to existing APIs. Full history: https://github.com/ashokkari/joist/blob/main/CHANGELOG.md</PackageReleaseNotes>
+    <PackageReleaseNotes>1.2.0: three new packages: Joist.AspNetCore.Webhooks (verified, deduplicated webhooks for Stripe, GitHub, Shopify, Slack, Twilio, Standard Webhooks and any HMAC scheme), Joist.AspNetCore.Analyzers (build-time checks for ASP.NET Core configuration mistakes) and Joist.EntityFrameworkCore.Migrations (safety checks for EF Core migrations in the IDE, tests, CI and at startup). Joist.AI.Budgets gains budgets per feature, model and attribute, hourly, weekly and lifetime limits in any time zone, soft limits, top-ups and prepaid credit, capability-aware fallback tiers, crash-safe reservations and a choice of behaviour when the store is down. Every README now has a worked example. No breaking changes. Full history: https://github.com/ashokkari/joist/blob/main/CHANGELOG.md</PackageReleaseNotes>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
