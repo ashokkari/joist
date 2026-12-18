@@ -317,13 +317,14 @@ public sealed class AIBudgetPolicyTests
     [Fact]
     public async Task Fallback_tiers_pick_the_cheapest_model_that_can_serve_the_call()
     {
-        var store = new InMemoryAIUsageStore();
+        var time = new FakeTimeProvider(Now);
+        var store = new InMemoryAIUsageStore(time);
         var (client, engine, model) = Client(Options(o =>
         {
             o.Total.PerDay = 1m;
             o.AddFallback(0.5, "gpt-mid");
             o.AddFallback(0.8, "gpt-cheap", AIModelCapabilities.None);
-        }), store);
+        }), store, time);
         var key = Assert.Single(await new AIBudgetStatus(engine).GetAsync()).Key;
 
         Assert.True(await TryCall(client));
@@ -351,8 +352,9 @@ public sealed class AIBudgetPolicyTests
     [Fact]
     public async Task Fail_closed_refuses_calls_while_the_store_is_down()
     {
-        var store = new FlakyStore { FailReserve = true };
-        var (client, _, model) = Client(Options(o => o.Total.PerDay = 1m), store);
+        var time = new FakeTimeProvider(Now);
+        var store = new FlakyStore(time) { FailReserve = true };
+        var (client, _, model) = Client(Options(o => o.Total.PerDay = 1m), store, time);
         using var scope = AIUsageScope.Begin();
 
         var ex = await Assert.ThrowsAsync<AIUsageLimitException>(() => client.GetResponseAsync(Hello));
@@ -367,8 +369,10 @@ public sealed class AIBudgetPolicyTests
     [Fact]
     public async Task Fail_open_lets_calls_through_and_counts_them_once_the_store_answers()
     {
-        var store = new FlakyStore { FailReserve = true };
-        var (client, engine, model) = Client(Options(o => { o.Total.PerDay = 0.001m; o.OnStoreFailure = AIStoreFailureMode.FailOpen; }), store);
+        // The store must share the engine's clock, or spending recorded for the fake day expires on the real one.
+        var time = new FakeTimeProvider(Now);
+        var store = new FlakyStore(time) { FailReserve = true };
+        var (client, engine, model) = Client(Options(o => { o.Total.PerDay = 0.001m; o.OnStoreFailure = AIStoreFailureMode.FailOpen; }), store, time);
 
         Assert.True(await TryCall(client));
         Assert.True(await TryCall(client));
@@ -379,8 +383,9 @@ public sealed class AIBudgetPolicyTests
     [Fact]
     public async Task Local_fallback_enforces_limits_in_process_while_the_store_is_down()
     {
-        var store = new FlakyStore { FailReserve = true, FailCommit = true };
-        var (client, _, model) = Client(Options(o => { o.Total.PerDay = 0.01m; o.OnStoreFailure = AIStoreFailureMode.LocalFallback; }), store);
+        var time = new FakeTimeProvider(Now);
+        var store = new FlakyStore(time) { FailReserve = true, FailCommit = true };
+        var (client, _, model) = Client(Options(o => { o.Total.PerDay = 0.01m; o.OnStoreFailure = AIStoreFailureMode.LocalFallback; }), store, time);
 
         Assert.True(await TryCall(client));
         Assert.False(await TryCall(client));
@@ -411,8 +416,9 @@ public sealed class AIBudgetPolicyTests
     public async Task An_abandoned_stream_is_charged_as_incomplete_and_a_cancelled_one_is_released()
     {
         var records = new List<AIUsageRecord>();
-        var store = new InMemoryAIUsageStore();
-        var (client, engine, _) = Client(Options(o => { o.Total.PerDay = 1m; o.OnUsage = (r, _) => { records.Add(r); return default; }; }), store);
+        var time = new FakeTimeProvider(Now);
+        var store = new InMemoryAIUsageStore(time);
+        var (client, engine, _) = Client(Options(o => { o.Total.PerDay = 1m; o.OnUsage = (r, _) => { records.Add(r); return default; }; }), store, time);
 
         await foreach (var update in client.GetStreamingResponseAsync(Hello))
         {
